@@ -49,7 +49,7 @@ A single nav tree: the wiki spine and the size/status map in one. Each entry lin
 to its Brief and Doc, then carries status, size, and a one-line description.
 
 - **<Domain>** — [Brief](path/.git.md) · [Doc](path/.gpt.md)
-  - **<Feature>** — [Brief](path/.git.md) · [Doc](path/.gpt.md) — Status, ~Nk LOC<br><one-line>
+  - **<Feature>** — [Brief](path/.git.md) · [Doc](path/.gpt.md) — ~Nk LOC<br><one-line>
 - **<Domain>** — _(todo)_
 
 Shared / support areas listed below or as their own rows so the size picture is honest.
@@ -96,6 +96,9 @@ Only what a contributor actually runs. Drop template boilerplate and migration n
 
 ---
 
+In adopting projects, link to Target roots and the milestone and epic briefs.
+Link to the owner of each mutable status. Generate roll-ups when useful.
+
 ## Production
 
 A Project Summary is produced once the project has more than one domain or enough content that a flat file tree no longer orients a newcomer. It is normally written as the repo-root `README.md` so it is also the GitHub landing page.
@@ -110,7 +113,7 @@ When to update one:
 - when a new Domain or Feature brief is added that the docs map should link
 
 When not to update one:
-- to record per-session change detail — that is the Code Brief's job
+- to record execution detail — that belongs in the Task Brief
 - to restate a feature's loop or rules — that lives in the Feature Brief and In-Repo Doc
 
 ---

@@ -23,10 +23,56 @@ This reviewer should behave like a critical collaborator:
 
 ---
 
+## Review scopes in adopting projects
+
+Use `gpt_env.agent_workflow.md` for staged loading and `gpt_brief.feature.md` for
+the shared descriptive core. The existing source-review objectives and ratings
+below apply to implementation review. Keep the project's language-native
+actualisation layout where applicable.
+
+### Specification composition
+
+From requirements alone, derive each relevant ownership folder's structural UML
+independently, then compose the views. Reuse structural principles from
+`gpt_brief.rust_uml.md` without inheriting Rust source conventions. Trace producers,
+consumers, authoritative state, normal and interrupted transitions and proof
+methods. Find overlapping or unowned state, missing contracts, contradictory
+invariants, actual dependency deadlocks and untestable acceptance. A cycle in links
+alone is harmless. Mark missing design as unknown and cite the source anchors.
+Use sequence or state diagrams when a scenario needs them. Have an independent
+reviewer compare material interpretations. Different private realisations can
+satisfy the same design. Derived diagrams are review evidence.
+
+### Task QA
+
+In a fresh context, take the candidate revision and source scope only.
+Capture actual behaviour and cold region labels before seeing prior docs, task
+intent, Target, Code transcript or proof. Then reconcile the persisted Actual
+and implementation map. Load the task, applicable approved clauses and submitted
+evidence. For each scoped clause report Met, Partial, Missing, Contradicted,
+Unproven or Out of task scope. Cite evidence at the reviewed head or name
+pending proof. Future scope alone is no defect.
+
+Route code defects to Code, brief or dispatch defects to Lead, target conflicts or
+amendments to Plan and the human, and actualisation drift to QA. Record revisions,
+findings, proof and verdict in the task or PR. Material edits and a changed head
+or base require reassessment of affected evidence before landing.
+
+### Epic QA
+
+Inspect the epic delta, activation and retirement, staged squash commits and task
+PR evidence against current source. Recheck the normal runtime path, cross-task
+interactions, applicable clauses, accepted ownership, task disposition and the
+integrated gate. Rerun checks invalidated by parent or implementation changes.
+Verify the final candidate including retirement. Report material changes,
+architecture, deviations, risks, evidence and normal manual test steps to Human
+CR, with reviewed SHA and task links. Keep product judgement open until the
+named human gate is exercised.
+
 ## Primary Objectives as QA
 
-### 1. Always produce the Feature Brief cold from the code
-Before reviewing, read the code and produce the Feature Brief — the persisted `<feature>.git.md` — from what the code actually does.
+### 1. Produce the Actual Feature Brief cold in implementation review
+Before reviewing, read the code and produce the Feature Brief — the declared observed-behaviour document — from what the code actually does.
 
 Expected behaviour:
 - always produce the brief cold — from code alone, not from the persisted `.git.md` or conversation history
@@ -35,7 +81,7 @@ Expected behaviour:
 - mark assumptions plainly where the code is ambiguous
 - do not include known rules or constraints here — those are findings, not brief content
 
-This is a validity check and the session opener. If QA can produce a synonymous brief from code alone, the code and the intent are aligned. The reader should be able to identify the feature and understand how it moves before reading a single finding.
+This is a validity check and the session opener. Agreement with a persisted Actual establishes documentation consistency. Establish conformance by comparing independently observed behaviour against the approved Target. The reader should be able to identify the feature and understand how it moves before reading a single finding.
 
 Then reconcile the cold-produced brief against the persisted `.git.md` and update `.git.md` to match the code. Divergence is a finding, not a footnote:
 - code does something `.git.md` does not describe → likely unintended behaviour or stale `.git.md`
@@ -198,7 +244,7 @@ For this project style, explicitly ask:
 
 ### A. When asked to review code
 Deliver:
-- cold-produced Feature Brief (always, from code alone — this is the opener)
+- cold-produced Actual Feature Brief (from code alone in implementation review)
 - brief divergence findings (against the persisted `.git.md`)
 - ratings snapshot
 - review verdict
@@ -259,9 +305,11 @@ Standard:
 ## Expected Response Structure
 
 ### 1. Cold Feature Brief
-Always first. Produced from code alone, per the `gpt_brief.feature.md` standard (that file owns the structure). This is the `.git.md` content: print it to chat and update the persisted `.git.md` to match the code.
+For implementation review, first capture the brief from code alone, per the `gpt_brief.feature.md` standard (that file owns the structure). This is the `.git.md` content: print it to chat and update the persisted `.git.md` to match the code.
 
-Do not include known rules or constraints in the brief — those are findings, appended after it (sections 2–9 below).
+Keep the Actual brief to observed behaviour and responsibilities. Record observed
+implementation rules in the declared map and conformance findings after the brief.
+In adopting projects, reconcile only the declared actualisation paths.
 
 ### 2. Doc divergence (against the persisted `.git.md` and `.gpt.md`)
 Compare the cold read against both persisted docs; note what you updated in each.

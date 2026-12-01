@@ -11,16 +11,62 @@ It captures **what a feature is and how it moves** — the core loop, the drivin
 
 It is the opener for every QA session. A reader should be able to identify the feature, understand what drives it, and know what the player does with it before reading a single line of code or findings.
 
-It is the source for the feature's **git-wiki page**, persisted in the repo as `<feature>.git.md`. It is the human-facing, gameplay-facing summary — distinct from the `.gpt.md` In-Repo Doc (`gpt_brief.repo.md`), which is the lean, AI-facing implementation map. The two are siblings: `.git.md` says what the feature *is and does*; `.gpt.md` maps *how it is built*.
+In the legacy two-file layout, it is the source for the feature's **git-wiki page**, persisted in the repo as `<feature>.git.md`. It is the human-facing, gameplay-facing summary — distinct from the `.gpt.md` In-Repo Doc (`gpt_brief.repo.md`), which is the lean, AI-facing implementation map. The two are siblings: `.git.md` says what the feature *is and does*; `.gpt.md` maps *how it is built*.
 
-It is produced in planning chat, lives in the solution repo, and is kept current by QA each review session.
+In the legacy layout it is produced in planning chat, lives in the solution repo, and is kept current by QA each review session.
 It is consumed by QA as the session opener, by Code as standing context, and by Plan as the canonical gameplay summary.
 
-Known rules, constraints, and risks are QA outputs — derived fresh from code each session. They do not live here.
+Observed rules and risks are derived from source. The Target variant defines approved rules in adopting projects.
 
 A Feature Brief does not change per session. It evolves when the feature's gameplay loop or system shape changes meaningfully.
 
 ---
+
+## Authority and placement
+
+In projects adopting the specification workflow in `gpt_env.agent_workflow.md`,
+a Feature Brief uses one shared core and has one of two authorities. The tracked
+path determines authority. The required `Authority` header confirms it for readers
+and lint.
+
+| Variant | Where | Status and writer |
+|---|---|---|
+| Target | Markdown in the owning domain's `.reqs/` | Design only. Plan drafts and the human approves substantive changes. |
+| Actual | The declared actualisation path, such as folder-local `.git.md` | Build status and optional revision-bound feature evidence. QA derives and reconciles from source. |
+
+Actual describes what runs, even when it diverges from the Target. Keep observed
+implementation rules in the In-Repo Doc and conformance findings in QA and delivery
+records. Never reconcile an approved Target to defective code. The two-file layout
+uses distinct actual behaviour and implementation docs. The language-native
+one-file layout follows `gpt_brief.repo.md`. The legacy template and production
+guidance below continue to apply in non-adopting projects.
+
+## Adopted opening and target clauses
+
+Use `# Brief — <Name>` followed by a blank line and these bold-field lines in order:
+`Scope`, `Domain`, `Authority`, `Status`. Target status is
+`Design <enum>` and Actual status is `Build <enum>`, with the enum in inline code.
+Use the Design and Build vocabularies in `gpt_env.agent_workflow.md`.
+The required shared headings are `What it is`, `Core Loop`, `Driving Values` and
+`Responsibilities`. Include a central gate, output resolution or user loop where
+it carries information. A responsibility can belong to a domain, component, role
+or deliberately settled class.
+
+Target briefs may add `Rules & Invariants`, `Relationships`, `Acceptance` and
+`Decisions`. Give each external rule one canonical owner and link to it. Make
+acceptance observable and name its evidence method (test, inspection, empirical
+check or human gate). Mark material decisions **Confirmed**, **Delegated**,
+**Investigate** or **Open**. Investigate names the question, proof criterion and
+decision owner. Open names the owner and blocks only dependent work. Unspecified
+private implementation choices are ordinarily delegated.
+
+Use a unique H3 heading whose entire text is a lowercase ASCII kebab-case slug
+(`[a-z][a-z0-9]*(?:-[a-z0-9]+)*`) for every externally cited clause, for example
+`### preserve-item-identity`. Cite it as a Markdown link to the file and fragment
+(`[identity](../.reqs/item.md#preserve-item-identity)`). Resolve links relative
+to the containing file against the reviewed Git tree. Keep slugs stable when prose
+changes. Retarget live references when moving a clause and preserve historical ones
+at their recorded revisions. No global clause IDs.
 
 ## Scope Field
 
@@ -98,9 +144,9 @@ One line on what it is, then the formula or condition.
 
 ---
 
-## Class Responsibility
+## Responsibilities
 
-| Class | Owns |
+| Owner | Owns |
 |---|---|
 | ... | ... |
 ```
@@ -142,13 +188,15 @@ Four columns: Input, Action, Reward, Risk.
 Cells may contain multiple values as line-separated entries.
 This is the player/user-facing view. Keep it honest about what is always lost and what is conditional.
 
-### Class Responsibility
-One row per class. One-line ownership statement.
+### Responsibilities
+One row per owner. One-line ownership statement.
 Not an implementation map — that lives in the In-Repo Doc.
 
 ---
 
 ## Production
+
+In adopting projects, Plan authors the Target and QA produces the Actual independently. The legacy production guidance below applies to the legacy layout.
 
 Feature Briefs are produced in **planning chat** using `gpt_task.plan.md` Mode B, or extracted by **QA** cold from code at the start of a review session.
 
@@ -170,13 +218,17 @@ When not to update one:
 
 ## Consumption
 
+For adopted layouts, Plan and Code use the Target as intent. Code uses the Actual for orientation. QA loads both only after cold extraction and reconciles the Actual.
+
+For legacy layouts:
+
 **By QA** (`gpt_task.qa.md`):
 - produced cold from code at session start — this is the QA opener
 - reconciled against the persisted `.git.md`: divergence is a finding, and QA updates `.git.md` to match the code
 - printed to chat, with the QA-specific output (ratings, verdict, findings, tests) appended after it
 
 **By Code** (`gpt_task.code.md`):
-- read as standing context before the Code Brief
+- read as standing context before the Task Brief
 - tells Code what the feature does before it reads what needs to change
 
 **By Plan** (`gpt_task.plan.md`):
@@ -191,12 +243,12 @@ When not to update one:
 - Core Loop makes the feature immediately graspable
 - Driving Values table tells you what levers the player and system are pulling
 - Gameplay Loop table is honest about losses and risks
-- Class Responsibility table gives Code the system map without implementation detail
-- Known rules and constraints are absent — those are QA's job
+- Responsibilities table gives Code the system map without implementation detail
+- Target rules are explicit where material. Actual briefs keep to observed behaviour and responsibilities.
 
 ## What Bad Looks Like
 
-- Contains known rules or constraints — those drift and belong in QA output
+- Treats observed behaviour as approved intent or duplicates a rule owned elsewhere
 - Contains implementation detail — that belongs in the In-Repo Doc
 - "What it is" line uses player experience language instead of system terms
 - Core Loop becomes a prose paragraph instead of a step chain

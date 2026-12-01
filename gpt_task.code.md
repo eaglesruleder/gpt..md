@@ -9,7 +9,18 @@ Written for **RAD development**: solve the actual runtime/product problem before
 
 Code style, naming, helper extraction, method shape, comments, control flow, `#region` use, and large-file readability follow `gpt_style.pseudocode.md`. Cleaning rough/draft `#region` labels into stable behaviour-step language is governed there.
 
-This file executes a `gpt_brief.code.md` (the per-session Code Brief handoff) and reads `gpt_brief.feature.md` as standing context.
+Execute the active Task Brief from `gpt_brief.task.md`. Use the Feature Brief
+and implementation map for standing context. In adopting projects, verify branch,
+base and head and find the selected root task. Resolve local, ancestor and
+referenced Target clauses using `gpt_env.agent_workflow.md`, then inspect actual
+source and normal entry points. Record the reviewed target revision and expand
+discovery whenever work crosses an ownership seam.
+
+Make delegated implementation decisions within the approved contract. Preserve
+unrelated behaviour and invariants. Record a false task assumption and resolve
+it within scope. Route material design premises, ownership changes, weaker
+acceptance and target conflicts through Lead and Plan. Ordinary implementation
+leaves approved `.reqs/` intact and receives independent acceptance.
 
 ---
 
@@ -19,7 +30,7 @@ This file executes a `gpt_brief.code.md` (the per-session Code Brief handoff) an
 - the changed method, class section, or full file as needed
 - concise explanation of what changed
 - any non-obvious risk or follow-up check
-- refresh the feature's `.gpt.md` when the change alters mechanics or implementation shape (Code is its primary updater; QA backstops — see `gpt_brief.repo.md`)
+- refresh the feature's `.gpt.md` when the change alters mechanics or implementation shape, using the project's declared layout (Code is its primary updater; QA backstops — see `gpt_brief.repo.md`)
 
 Standard: narrowest viable change; no speculative architecture; no placeholder pseudocode unless requested; do not invent APIs that do not fit the visible codebase; do not split files just to satisfy style when the RAD phase benefits from keeping logic together.
 
@@ -67,7 +78,7 @@ Standard: rank, do not shotgun; connect the symptom to real control flow or stat
 - Do not create elaborate automated proof infrastructure simply to replace a fast human-visible check.
 
 ### Ready-for-test handoff
-Once the implementation and proportional checks are done, report:
+Once the implementation and proportional checks are done, record the candidate revision and evidence in the Task Brief and report:
 - the changed branch/commit and what was implemented
 - checks actually run and their results; mark skipped or incomplete checks accurately
 - the ordinary launch command and the shortest useful interaction to try

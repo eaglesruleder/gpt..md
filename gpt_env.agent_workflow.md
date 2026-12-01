@@ -14,7 +14,160 @@ The workflow assumes:
 
 ---
 
-## Artifact Chain
+## Adopted specification workflow
+
+Adopt explicitly in the project's entry document. Declare the pinned framework
+revision, applicable roles and platform guidance, role-specific load order,
+requirement roots, actualisation layout, delivery brief locations, runner and
+commands, and governance. The legacy sections below apply to projects retaining
+their existing layouts. Use the three independent dimensions of status in both
+modes. In adopted projects, the status ownership here supersedes the legacy
+combined status line.
+
+**Specification** uses Domain → Feature → Subsystem. **Delivery** uses
+Milestone → Epic → Task. **Validation** proceeds through specification
+composition, Task QA, Epic QA and human CR. Owners and delivery slices may
+cross-cut one another. The parent delivery brief owns child order.
+
+### Authority and discovery
+
+Plan drafts Target briefs in the owning domain's `.reqs/`. The human approves
+substantive changes. QA owns Actual behaviour, and Code maintains the observed
+implementation map with QA reconciliation. Follow project-declared actualisation
+paths, including the language-native one-file option. Design lives in Target.
+Build lives at the declared actualisation path. Record feature-level observations
+with revisions and keep execution status and acceptance gates with their owning
+delivery briefs. Generate combined views. Check source before inferring Build
+from the presence or absence of a document.
+
+Start from the approved Git revision and declared domain roots. Enumerate
+tracked targets including hidden paths. For each touched domain read applicable
+ancestor and local targets and follow explicit references needed by the change.
+Track visited path-and-anchor pairs. Ancestors constrain their scope. Descendants
+can refine within those constraints. Contradictory confirmed clauses and missing
+relevant references block dependent work. Resolve ownership explicitly. Repeat
+discovery before crossing another seam and check both sides of a move. Record the
+applicable set and approved revision in the Task Brief.
+
+Propose a design amendment in a separate issue or design PR. Plan identifies
+affected clauses, tasks and gates. The human approves and lands the new baseline.
+Propagate it to affected epics, rediscover their obligations and reopen stale
+proof. An unaffected Ready task may continue if safe. Preserve historical
+citations against their original revisions.
+
+### Backlog, dispatch and restart
+
+Nested domain `.tasks/` directories hold pending work on main, one owner even
+for cross-domain tasks. Root `./.tasks/` is the active surface for one epic and
+must leave the current main tree. Use the scope and Origin contract in
+`gpt_brief.task.md`. A pending brief moved into root keeps its nested identity
+in the Epic's mapping. Use current paths in live Markdown links. Parent and
+dependency path references can resolve through the recorded Origin mapping to
+one active or disposed task, with an explicit successor when superseded.
+Keep historical links pinned to their recorded revision.
+
+Lead records selection and the pop/refinement in an activation commit on
+the epic before production dispatch. Record base/head, current owner and active
+work in the task and keep its PR and evidence current. Reserve the affected
+seams before dispatch and start with one writer. Follow `gpt_env.git.md` for
+task landing, Epic QA and human CR. Before epic landing, account for all removed
+pending and active tasks, return unfinished work to the owning backlog where
+appropriate and record dispositions in the epic. Retain proof through PR and
+revision links.
+
+Code and Lead load the selected branch, task, Read First inputs and approved
+Targets before execution. **QA loading exception:** specification QA reads
+requirements in isolation. Implementation QA first receives source scope and
+the exact candidate revision. Withhold task rationale, targets, saved actualisation
+and Code evidence until cold observations and labels are recorded. Then reveal
+the comparison and proof inputs. Use a separate context for independent review.
+
+On restart reconcile the recorded branch, base, head, owner, open PR and landed
+state with Git and the host before dispatch. Finish bookkeeping for an already
+landed task. A changed candidate invalidates affected evidence. Retain blockers,
+attempts and next action in the task. The runner must prove isolation, staged
+inputs, permissions, budgets and recovery. A role file supplies behaviour.
+
+### Governance and Kickoff
+
+The adopting project owns a small versioned parser/checker and trusted CI. Use
+the opening contracts in the brief formats. Pin supported schema and declared
+paths in protected configuration. Enumerate tracked Git files, including dot
+directories. Reject missing history, missing inputs and malformed data. Before
+unattended Kickoff, prove these controls on the landing surfaces.
+
+| Check | Deterministic contract |
+|---|---|
+| Isolation | Inspect the integrated candidate tree for a main-bound PR. Reject any tracked root `.tasks` path or descendant. Permit nested pending tasks and root task packets on task/epic branches. |
+| Target and governance | Compare merge base to PR head with rename detection off. Cover root and nested `.reqs/` and project-declared governance paths. Require a current approved base and verify the integrated tree against approved target content, including deletions and moves. Gate exceptions with trusted human approval at the reviewed revision. |
+| Openings and sections | Validate headers, enum ownership, scope-specific fields and required sections for Target, Actual, implementation map and all delivery scopes at their declared paths. |
+| References | Resolve required local links and scope, parent, child and dependency paths. Resolve clause fragments to unique H3 slugs. Resolve historical links and Origin against their named Git revision. Reject missing or ambiguous identities. |
+| Accounting | Compare pending and active sets before and after the PR. Match each removal to one recorded activation or authorised disposition. Require Origin, reviewed revision, landing and evidence references where applicable. Verify the final main-bound tree as well as interim task/epic candidates. |
+
+Run the check from a trusted definition the implementation identity cannot
+change or bypass. Protect the checker, workflows, approval policy and settings.
+Use protected PR paths, scoped identities and required CI and independent review
+at the current candidate. Human approval authorises main landing and target or
+governance amendments. Separate model contexts do not supply separate Git
+credentials. The runner lacks human admin/bypass authority. Verify actual platform
+capabilities. Use human landing for a supervised lap if unattended authority
+cannot be enforced.
+
+Exercise positive and negative fixtures: a source-only PR, root and nested
+target changes including moves, separately authorised amendment, nested pending
+on main, root active on epic and rejected on main, malformed openings, broken
+links, unaccounted removals, checker changes, stale approval and unauthorised
+direct pushes. Run activation, task squash and retirement through the real gate
+with the intended identities. Stop unattended work on guard failures. QA judges
+contract meaning, architecture and runtime outcome.
+
+### Evidence and pilot
+
+Composition evidence describes requirement coverage and gaps. Planned or
+implemented coverage comes from task citations and observed source. Verified
+conformance requires relevant current evidence at the candidate revision.
+Generate views on demand. A partial claim names its extent. Preserve and Consume
+do not add new coverage. Classify misses as implementation defects, target
+conflicts, unauthorised design changes, stale evidence or unaccounted work as
+appropriate. Human product gates remain open until exercised.
+
+Before Kickoff, prove a clean restore/build/normal run and focused test on the
+chosen runner, approve the first Target and Epic, prepare a Ready Task and name
+the execution budget and human gates. For a first physical handling trial,
+start with owned greybox props, run a supervised identity/lifecycle lap, then
+a mixed-load epic. Interrupt after handoff and prove fresh-context restart.
+Track unscheduled interventions, review time, first-pass acceptance, rework,
+ownership drift, spec defects, verified evidence and restart quality.
+
+### Worked example
+
+A draft handling example uses `Game/Item/.reqs/lifecycle.md#stable-instance`
+with H3 `stable-instance`. The target says an item retains identity from pickup
+through selective release and retrieval. Item owns identity, the world owns the
+authoritative location, and Carrying consumes these contracts to manage load.
+Composition walks normal and repeated release and traces who commits location.
+Assume the human approves this design before dispatch.
+
+1. The handling Epic selects pending `Game/Item/.tasks/selective-release.md`.
+   Lead moves it to `.tasks/handling--selective-release.md`, records Origin,
+   the pre-pop base, mapping and activation commit, and adjusts relative links.
+   The Task claims Partial for stable-instance, covering two props and selective
+   shelf release. Death and delivery remain for later work.
+2. Code connects acquire and release through ordinary controls. Handoff records
+   the head, ordinary launch and the starting and ending IDs for two props.
+   QA cold-reads the candidate and records actual flow before the target arrives.
+3. QA finds that release instantiates a replacement ID. It records Contradicted
+   and reconciles the Actual to show the observed flow. Lead returns the defect
+   to Code. If preserving identity would require revising approved ownership,
+   Plan proposes a separate amendment and the human decides. The target survives
+   either path. After a fix, QA checks IDs and repeated release at the new head.
+4. Lead squash-lands the accepted Task PR on the Epic and records the reviewed
+   head, landing SHA and evidence. After retirement and integrated Epic QA, the
+   human gets the PR, normal launch steps and a play gate for visible load,
+   contact legibility and deliberate placement. Human CR owns main landing.
+   The root task leaves the landing tree and its disposition remains traceable.
+
+## Legacy artifact chain
 
 ```text
 Project Summary

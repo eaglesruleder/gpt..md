@@ -19,7 +19,12 @@ It lives in the feature's source folder in the repo. **The extension depends on 
 - **Two files** — `<feature>.gpt.md` is the AI-facing implementation map, sibling to `<feature>.git.md`, the human/wiki-facing Feature Brief (`gpt_brief.feature.md`). `.gpt.md` maps *how it is built*; `.git.md` says what it *is and does*. Use this where the language offers no first-class place for per-file rationale.
 - **One file** — `<feature>.git.md` is the In-Repo Doc and takes every live-system definition, while the language's own file headers carry the per-file rationale and the Feature Brief lives with the project's standing design rather than in the source folder. **Rust is the worked case:** `//!` module headers are already the AI-facing per-file map, rustdoc renders and link-checks them, and a `.gpt.md` beside them would be a third unverified copy. See `gpt_style.rust.md`.
 
-Whichever layout applies, the rule is the same: **exactly one artifact describes the live system.** Two documents on one subject drift, then disagree, and a reader has no way to tell which is current.
+Give each kind of live description one owner. In the two-file layout, the Feature
+Brief owns observed behaviour and this map owns implementation shape. Adopting Unity
+projects use the bare names `.git.md` and `.gpt.md`. In either layout, link to the
+applicable Target. Record observed rules, state transfers, implemented delegated
+decisions and significant implementation dead ends here. An observed defect remains
+a defect when the map accurately describes it.
 It is consumed by Code as cheap standing context, by QA as the implementation-shape reference, and by humans browsing the folder.
 
 Target compression is **80–90% pseudocode, 10–20% prose** — compact enough to be cheap AI context and fast human orientation, not a substitute for reading the code but a reliable map of it.
@@ -27,6 +32,14 @@ Target compression is **80–90% pseudocode, 10–20% prose** — compact enough
 An In-Repo Doc evolves when the feature's mechanics or implementation shape change meaningfully. The Code session that changes the mechanics is its primary updater; QA reconciles it against the code each review as a backstop and corrects drift (see `gpt_task.qa.md`).
 
 ---
+
+## Opening contract
+
+For lint, require the title `# Doc — <Name>`, a blank line, then the bold fields
+`Scope`, `Domain`, `Status` in order. Use the values below. Require H2 `Summary`
+and `Implementation`, with the Summary fields below. This contract applies to
+the implementation map at the path declared by the project, including its one-file
+layout when adopted. Keep trivial domains compact.
 
 ## Structure
 
@@ -49,7 +62,7 @@ An In-Repo Doc evolves when the feature's mechanics or implementation shape chan
 3. ...
 
 **Rules:**
-- <hard constraint — things Code must not accidentally break>
+- <rule enforced by the current implementation>
 - <hard constraint>
 - ...
 
@@ -110,7 +123,7 @@ Bad: prose paragraph describing the same sequence. Terse steps only.
 
 ### Rules
 3–6 bullets. Constraint language only.
-These are the things that define correct behaviour — what QA checks and Code must not break.
+Record what the current implementation enforces. Cite the Target for approved constraints.
 One rule per bullet. No elaboration.
 
 ### State
@@ -172,7 +185,7 @@ Use `// #region` comment markers to show file-level region grouping without brea
 
 In-Repo Docs are produced in **planning chat** using `gpt_task.plan.md` or during a **QA pass** after a feature reaches a stable shape.
 
-**Filename convention:** `<feature>.gpt.md` — or `<feature>.git.md` under the one-file layout above — placed in the feature's source folder.
+**Filename convention:** bare `.gpt.md` for adopting Unity projects, otherwise `<feature>.gpt.md` — or `<feature>.git.md` under the one-file layout above — placed in the feature's source folder.
 Use the feature name, not the class name — `compostpile.gpt.md`, not `BECompostpile.gpt.md`.
 If a subsystem warrants its own doc, use `<feature>.<subsystem>.gpt.md`.
 
@@ -195,7 +208,7 @@ When not to update one:
 ## Consumption
 
 **By Code** (`gpt_task.code.md`):
-- read at session start alongside the Code Brief as cheap orientation context
+- read at session start alongside the Task Brief as cheap orientation context
 - gives Code the implementation map before it opens any files
 - reduces the need to scan unfamiliar code before making changes
 
@@ -287,6 +300,8 @@ TryAdd()
 ---
 
 
+
+## What Good Looks Like
 
 - Summary section readable in under 15 seconds
 - Lifecycle makes the feature immediately graspable before reading any code

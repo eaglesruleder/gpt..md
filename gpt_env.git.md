@@ -10,6 +10,35 @@ This file owns Git/change integration and feature-activation defaults. The compa
 
 ---
 
+## Adopted epic integration
+
+Projects explicitly adopting the specification workflow use one epic branch from
+current approved main, with task branches from the owning epic. Milestones have
+no branch. The single-lineage defaults below remain for legacy projects.
+Use `epic/<slug>` and `task/<epic-slug>--<task-slug>` unless the adopting
+project declares equivalent branch patterns. Within an epic, keep a task's fixes
+and handoffs on its active branch.
+
+Keep activation separate from production work. Land the pop and refinements as
+an auditable epic commit, using a PR where the epic requires one. Task PRs target
+the epic and receive independent QA and required CI. Squash each accepted task
+as a meaningful commit. Record reviewed SHA, PR, resulting commit and evidence
+in the delivery record. Use the same protected path for retirement. Start
+serially. Parallel work needs explicit ownership and merge order, including
+Unity scene and prefab seams.
+
+After retirement and final Epic QA, open the epic PR to main for human CR and
+authorised landing. Default to a regular merge preserving task squash commits.
+The root queue restriction applies to the integrated tree. Earlier reachable
+commits can contain root task files. A project requiring clean reachable history
+must explicitly choose a landing method that provides it and retain evidence via
+PRs and landing records.
+
+Bring approved design amendments forward from main and repeat discovery and
+affected QA. Review the candidate actually landing. Use expected head checks and
+current base checks where supported. Recover from a landed regression by reviewed
+revert, reopen affected gates and retain evidence links. Preserve shared history.
+
 ## 1. One Integration Lineage
 
 **Default: work on a single branch for one closely related body of work, then return it to main.**

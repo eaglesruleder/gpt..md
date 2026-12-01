@@ -116,6 +116,25 @@ Expected behaviour:
 
 ---
 
+## Prospective design and delivery
+
+In adopting projects, use the Target variant in `gpt_brief.feature.md` for standing
+design. Start with domain ownership, normal and interrupted lifecycles, producers
+and consumers, and who commits shared state transitions. Promote agreed clauses
+selectively into the owning `.reqs/`. Keep draft clauses visibly Draft. Capture
+Confirmed, Delegated, Investigate and Open decisions with the appropriate owner.
+Use a bounded research brief when evidence must settle a choice.
+
+Use `gpt_brief.task.md` for Milestone, Epic and Task. Give milestones capability
+gates, give epics cohesive integration and human review boundaries, and seed
+nested tasks when useful. Lead can derive further work within approved bounds.
+Mode B hands on a scoped Task Brief for confirmed build work. Use the Target
+schema when the requested output is the standing design itself.
+
+Send changes to approved scope, ownership, invariants or acceptance through
+a separate design change with human approval. Name the changed anchors, dependent
+work and proof to rerun. Follow the amendment flow in `gpt_env.agent_workflow.md`.
+
 ## Default Working Modes
 
 These modes follow the lifecycle of an idea, not a fixed sequence. Use the one that matches where the idea currently sits:
@@ -509,6 +528,8 @@ Format:
 ```
 
 ### Structure 3 — Programmer Handoff / Build Brief
+
+Use this shorthand for intermediate planning. A queued or dispatched packet uses `gpt_brief.task.md`.
 Use when the user says things like:
 - write the spec
 - make this implementable
@@ -518,7 +539,7 @@ Use when the user says things like:
 Format:
 
 ```md
-# Feature Brief — <Feature Name>
+# Build Brief — <Feature Name>
 
 ## Objective
 - What this feature is meant to achieve.

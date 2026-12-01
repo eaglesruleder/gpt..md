@@ -9,13 +9,13 @@ It captures **what one branch must change, what evidence the agent must inspect,
 
 It is designed so a coding agent can begin or resume work from repository state without the original planning conversation.
 
-Inactive ready briefs live in the project's declared task queue — `.tasks/<slug>.md` by default, or
+In the legacy layout, inactive ready briefs live in the project's declared task queue — `.tasks/<slug>.md` by default, or
 a pipeline-local `tasks/` folder where the project uses pipelines. `gpt_env.agent_workflow.md` owns
 that choice.
 
-When activated, the brief is carried onto its dedicated branch and kept current through implementation, review, blocking, and handoff.
+In that layout, when activated the brief is carried onto its dedicated branch and kept current through implementation, review, blocking, and handoff.
 
-A Task Brief is temporary relative to Feature Briefs and In-Repo Docs. It may be archived or removed after the work is merged and all durable knowledge has been reconciled into the correct standing artifacts.
+A Task Brief is temporary in authority. Apply the retirement rules for the project's declared layout.
 
 ---
 
@@ -30,6 +30,110 @@ A Task Brief is temporary relative to Feature Briefs and In-Repo Docs. It may be
 Do not duplicate standing documentation into a Task Brief. Link or name it under `Read First`, then record only task-specific context, deltas, constraints, and findings.
 
 ---
+
+## Delivery scopes for adopting projects
+
+Use the following opening in adopted projects. The existing Task template and
+legacy lifecycle below remain available for other projects.
+
+```md
+# <Scope> Brief — <Name>
+
+**Scope:** Milestone | Epic | Task
+**Status:** <enum> — <short note>
+**Parent:** <repository-root path> | None
+**Depends on:** <repository-root paths separated by comma-space> | None
+```
+
+The lines are contiguous and ordered. Use a single literal value for Scope and
+Status. Use repository-root Markdown paths with forward slashes and no commas,
+spaces or backticks in the Parent and Depends on fields. The title scope matches
+the Scope field. A Milestone has Parent `None`. An Epic points to its Milestone.
+A nested Task can have Parent `None` until selected. Root Tasks point to their Epic.
+See workflow discovery for resolving a dependency after activation or retirement.
+
+| Scope | Outcome | Required extensions |
+|---|---|---|
+| Milestone | Coordinated capability | Ordered Epic links, integrated capability gate, human decision owner and operating budget. |
+| Epic | Cohesive landable increment | Epic branch and main base SHA, ordered Task links, integrated QA and human CR gates, stop limits or inheritance, Landing record. |
+| Task | Bounded engineering or research change | Active tasks record branch and epic base SHA when dispatched, plus Origin and Activation base as defined below. Record the applicable limits and attempts in Handoff. |
+
+All scopes use H2 `Objective`, `Read First`, `Target Contracts`, `Boundaries`,
+`Acceptance Criteria`, `Validation` and `Handoff`. Put context in Read First or
+add a Context section. Add `Ordered Children` for Milestone and Epic. Add
+`Landing record` for Epic. An Epic uses `Branch` then `Base` after the shared
+opening. An active Task uses `Origin`, `Activation base`, `Branch`, then `Base`.
+Use full Git commit IDs for review and landing evidence. Branch and Base on an
+undispatched active Task may say `Pending`. Nested drafts can say `Pending` in
+Target Contracts while the applicable set is still being resolved. Preserve other
+Task sections below when they add execution value.
+
+### Target contracts and Ready
+
+List applicable file-and-clause links with `Full`, `Partial` (state the exact
+extent), `Preserve` or `Consume/Dependency`. Preserve and Consume do not count as
+new fulfilment. Milestones link the outcome and preservation scope. Epics link
+their cross-domain subset. Tasks select the clauses in play and add task-local
+integration acceptance and proof. If there is genuinely no target (for example
+a foundation task), say `None` and give the reason.
+
+Ready requires approved applicable intent, known parent and base for executable
+work, resolved links and dependencies, no blocking material decision, inspectable
+inputs, explicit boundaries and preserved behaviour, runnable proof and a concrete
+handoff. Research can be Ready with a bounded question, method, decision criterion
+and owner. Refine task assumptions from source. Changes to approved intent or
+acceptance require the amendment path in `gpt_env.agent_workflow.md`.
+
+### State transitions and completion
+
+Use the task status vocabulary below at all three adopted scopes. Move
+Draft → Ready → In Progress → Review → Complete. Move active work to Blocked
+when it cannot proceed. Resume via Ready or In Progress after resolving the
+blocker. Return Review to In Progress for corrections. Return work to Draft when
+its scope or proof needs redefining. Superseded is terminal and names the
+successor or authorised disposition. Reopen affected gates on material changes
+before Complete. For regressions after landing, preserve the historical record
+and track recovery in a new brief.
+
+A Task reaches Complete when accepted evidence covers its candidate and its
+squash has landed on the Epic. A task PR can record Review and its candidate
+evidence before merge. Reconcile Complete and the actual landing SHA on the Epic
+after merge. An Epic reaches Complete after integrated QA, human CR, authorised
+landing and verification of the landed result. Record Review and the evidence
+before landing, then record the actual merge SHA through the authorised workflow.
+A Milestone reaches Complete when required epics have landed and its integrated
+capability gate, including any named human judgement, passes. Record the landing
+or gate evidence separately from the status word.
+
+### Activation identity and disposition
+
+A task's stable identity is its canonical nested path as recorded in `Origin`.
+A pending task uses its current nested path until first activation. Preserve
+Origin if it is returned later. An active Task records the full commit ID of the
+Epic tree immediately before activation as `Activation base`. Resolve the immediate pending path at Activation base. Resolve a moved
+Origin at the earliest recorded activation base or another recorded revision
+where that path exists. In the Epic mapping, record both the immediate pending path and stable Origin. For newly derived work, commit the nested pending brief before
+activating it. Use `.tasks/<epic-slug>--<task-slug>.md` for active paths. Make
+task slugs unique within the epic by adding an owner qualifier when needed.
+Treat root paths as working locations, not identities.
+
+Record activation commit and pending-to-active mapping in the Epic. Use a
+Landing record table with one row per task identity and these columns in order:
+Origin, Pending path, Activation base, Activation commit, Active path,
+Disposition, Reviewed head, PR, Landing SHA, Evidence. Disposition is one of
+Activated, Completed, Returned, Superseded, Cancelled or Deferred. Use an em
+dash for fields that cannot apply or are not established yet. Evidence links
+the revision-bound record and names the return path, successor or authorising
+decision for non-completed final dispositions. At main landing, no task may
+remain Activated. Maintain
+child order there and retarget live links after the move. At retirement, give each
+activation and any removed pending task one disposition in the Epic's landing
+record. Record Origin, activation base and commit, active path, reviewed head,
+task PR and evidence location, disposition and landing SHA when applicable.
+Completed work leaves the root tree. Return unfinished work to its owning backlog
+or record the named successor or authorised cancellation/deferral. Preserve
+historical links at the corresponding revision. See the adopted environment for
+candidate accounting and checks.
 
 ## Structure
 
@@ -131,6 +235,8 @@ Objective cannot carry alone.
 ---
 
 ## Header Rules
+
+The following fields describe the legacy Task template. Adopted scopes use the opening and extensions above. The status vocabulary is shared.
 
 ### Identity
 **The filename is the task's identity.** A slug is already unique within its queue folder, is what
@@ -359,6 +465,8 @@ If not, tighten the brief or return to planning.
 ---
 
 ## Retirement
+
+This section applies to legacy layouts. Adopting projects use Activation identity and disposition above.
 
 After merge or abandonment:
 1. reconcile durable behaviour and implementation knowledge into Feature Briefs, In-Repo Docs, the
