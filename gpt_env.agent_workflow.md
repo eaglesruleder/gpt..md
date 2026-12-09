@@ -20,9 +20,9 @@ Adopt explicitly in the project's entry document. Declare the pinned framework
 revision, applicable roles and platform guidance, role-specific load order,
 requirement roots, actualisation layout, delivery brief locations, runner and
 commands, and governance. The legacy sections below apply to projects retaining
-their existing layouts. Use the three independent dimensions of status in both
-modes. In adopted projects, the status ownership here supersedes the legacy
-combined status line.
+their existing layouts and legacy status axes. In adopted projects, use the common
+document lifecycle below instead of the legacy combined status line; preserve
+implementation coverage and validation as separate evidence.
 
 **Specification** uses Domain → Feature → Subsystem. **Delivery** uses
 Milestone → Epic → Task. **Validation** uses the common evidence-driven QA procedure in `gpt_task.qa.md`
@@ -56,7 +56,7 @@ Do not infer runtime conformance or completeness from that view alone.
 Draft `.reqs/` content may evolve freely in the design workstream. Retarget affected
 live references whenever definitions are renamed or moved; retain revision-pinned
 historical references. Passing structural checks never grants amendment authority. Approve the
-applicable behavioural and explicitly contractual technical clauses before dependent
+applicable prose Target clauses, including architectural invariants, before dependent
 implementation; protect the approved baseline. Keep unresolved experiments and open
 choices visible. Route requirement changes during delivery through Lead and Plan to
 human approval under the amendment rules below. Do not update planned maps to match
@@ -73,11 +73,11 @@ Plan owns Target design in the owning domain's `.reqs/`; in Technical Compositio
 Code produces draft artifacts from Plan's handoff. The human approves substantive
 changes. QA owns Actual behaviour, and Code maintains the observed
 implementation map with QA reconciliation. Follow project-declared actualisation
-paths, including the language-native one-file option. Design lives in Target.
-Build lives at the declared actualisation path. Record feature-level observations
-with revisions and keep execution status and acceptance gates with their owning
-delivery briefs. Generate combined views. Check source before inferring Build
-from the presence or absence of a document.
+paths, including the language-native one-file option. Use the common document
+lifecycle for planned and actualised artifacts. Record feature-level implementation
+coverage and validation with revisions; keep execution status and acceptance gates
+with their owning delivery briefs. Generate combined views. Do not infer build
+coverage from the presence or status of a document.
 
 Start from the approved Git revision and declared domain roots. Enumerate
 tracked targets and applicable planned technical maps including hidden paths. For
@@ -116,8 +116,8 @@ appropriate and record dispositions in the epic. Retain proof through PR and
 revision links.
 
 Code and Lead load the selected branch, task, Read First inputs and approved
-Targets before execution, including applicable planned technical contracts where
-adopted. **QA loading exception:** stage inputs according to the evidence passes
+Targets before execution, including applicable prose architectural constraints and
+planned technical maps where adopted. **QA loading exception:** stage inputs according to the evidence passes
 in `gpt_task.qa.md`. Initially provide candidate revision, scope and artifact paths,
 not task rationale, comparison content or submitted proof. Where source exists,
 provide source alone for recorded cold Actual observations and labels. Where
@@ -290,7 +290,28 @@ A kind change is a rename. That is acceptable precisely because a kind change is
 being loud about — unlike task order, which changes routinely and therefore lives in the milestone
 rather than in a filename.
 
-### Status has three axes
+### Common document lifecycle (adopted specification workflow)
+
+Use one vocabulary for planned behaviour, planned technical composition, actualised
+behaviour and actualised implementation, including declared one-file layouts.
+
+| Status | Meaning | Applicable authority |
+|---|---|---|
+| `Draft` | Being developed or reconciled; not yet accepted or current. | Target or Actual |
+| `Accepted` | Approved intended design at its governed revision. | Target |
+| `Active` | Current, source-grounded account, reconciled by its owner. | Actual |
+| `Superseded` | Replaced; no longer the current document. | Target or Actual |
+
+Use a single inline-code enum in `**Status:**`. Planned maps become Accepted
+through the design approval process; Actual becomes Active when reconciled against
+source. A Draft amendment does not revoke an already approved revision. Do not create
+Actual maps for unbuilt designs; an Active Actual may truthfully describe an incomplete
+implementation. Record coverage against approved clauses and validation as separate
+revision-bound QA evidence, including pending named gates. Never infer implementation
+completion or runtime proof from document status. Delivery brief status remains owned
+by `gpt_brief.task.md`. Generate roll-ups instead of copying status or evidence.
+
+### Status has three axes (legacy non-adopting projects)
 
 A single `Status:` field answers three different questions at once, and they drift apart. Design
 docs state status on three independent axes:
@@ -473,9 +494,9 @@ drift, and the copy is usually the one a newcomer reads first. If a roll-up is g
 
 Two reconciliations are routinely missed and are worth naming:
 
-- **A `Status:` line that has gone stale is a defect.** A design doc saying "unbuilt" about something
-  that shipped is worse than no status at all: it is read as current and believed. Check the status
-  of every doc a change touches, not only its body.
+- **A `Status:` line that has gone stale is a defect.** An Active Actual that no longer reflects
+  source, or a legacy design doc saying "unbuilt" about something that shipped, misleads readers.
+  Check the status and evidence of every doc a change touches, not only its body.
 - **Durable knowledge must not be left in a Task Brief.** A brief that accumulated architecture — a
   layer split, a version-lane rule, a dead end — has that content reconciled out into the design doc
   or In-Repo Doc that owns it before the task is considered done. The brief keeps the execution
@@ -491,7 +512,7 @@ are mechanical and so are the checks. Automate at least:
 - **local links resolve** — across *every* tracked document, with missing binary assets reported
   separately from broken document links;
 - **exactly one top-level heading** per file;
-- **required header fields present and valid** — the kind, the status axes, and whatever else the
+- **required header fields present and valid** — the kind, the applicable document status or legacy axes, and whatever else the
   project's conventions declare mandatory;
 - **the checker exits non-zero**, so it can gate a merge rather than being run when someone
   remembers.

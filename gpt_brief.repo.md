@@ -60,10 +60,11 @@ where practical; this is an aspiration, not a coverage or correctness metric.
 Follow explicit relationships, then inspect source at the affected seams. Neither
 map replaces source inspection for implementation or independent QA.
 
-Approved behavioural clauses and explicitly approved technical contracts are
-requirements. Illustrative private implementation, experiments and delegated choices
-are not automatically contractual. Code may choose better implementations within the
-approved boundaries; changes to protected requirements go through Lead and Plan.
+Approved prose Target clauses define requirements, including binding architectural
+invariants. Pseudoscript describes design and supports early software-quality review;
+its symbols, signatures and private structure are not independently contractual.
+Code may choose better implementations within approved boundaries; changes to
+protected requirements go through Lead and Plan.
 Retain planned maps as the governed design baseline, not as a second copy of actual
 source. Renames and moves reconcile affected incoming and outgoing live links;
 permission to change the planned map depends on its lifecycle and approval status,
@@ -79,17 +80,19 @@ layout where adopted. The path determines the variant.
 | Field | Planned | Actualised |
 |---|---|---|
 | Scope | Domain, Feature or Subsystem | Domain, Feature or Subsystem |
-| Status | Design followed by an inline-code Design enum | Build followed by an inline-code Build enum |
+| Status | `Draft`, `Accepted` or `Superseded` | `Draft`, `Active` or `Superseded` |
 | Goal | Intended responsibility | Observed responsibility |
 | Lifecycle | Intended flow | Observed flow |
 | Rules | Intended constraints | Observed rules and constraints |
 | State | Prospective state | Observed state |
 | Implementation | Planned Pseudoscript | Source-grounded Pseudoscript |
 
-Use the enums in `gpt_env.agent_workflow.md`, e.g. `**Status:** Design` followed by
-`Draft` in inline code, or `**Status:** Build` followed by `Partial` in inline code.
-For unadopted legacy layouts retain their existing Feature/Subsystem scope,
-Draft/Active/Stable/Superseded status and pseudocode convention. Keep trivial domains compact.
+Use the common document lifecycle in `gpt_env.agent_workflow.md`, e.g.
+`**Status:** Draft`, with the enum in inline code. Status describes the document,
+not implementation coverage or validation. An Active map may accurately describe
+source that fulfils only part of Target. For unadopted legacy layouts retain their
+existing Feature/Subsystem scope, status and pseudocode convention until explicit
+adoption. Keep trivial domains compact.
 
 ## Structure
 
@@ -98,7 +101,7 @@ Draft/Active/Stable/Superseded status and pseudocode convention. Keep trivial do
 
 **Scope:** Domain | Feature | Subsystem
 **Domain:** <owning domain>
-**Status:** <Design `Draft` or Build `Partial`, as applicable; use the adopted enum>
+**Status:** `Draft`
 
 ---
 

@@ -70,8 +70,8 @@ Task sections below when they add execution value.
 
 ### Target contracts and Ready
 
-List applicable file-and-clause links, including approved technical requirements
-where adopted, with `Full`, `Partial` (state the exact
+List applicable file-and-clause links, including approved prose architectural
+constraints where relevant, with `Full`, `Partial` (state the exact
 extent), `Preserve` or `Consume/Dependency`. Preserve and Consume do not count as
 new fulfilment. Milestones link the outcome and preservation scope. Epics link
 their cross-domain subset. Tasks select the clauses in play and add task-local

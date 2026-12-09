@@ -31,8 +31,8 @@ and lint.
 
 | Variant | Where | Status and writer |
 |---|---|---|
-| Target | Behaviour brief in the owning domain's `.reqs/` (e.g. `.reqs/.git.md`) | Design only. Plan owns intent; Code may produce drafts in Technical Composition. The human approves substantive changes. |
-| Actual | The declared actualisation path, such as folder-local `.git.md` | Build status and optional revision-bound feature evidence. QA derives and reconciles from source. |
+| Target | Behaviour brief in the owning domain's `.reqs/` (e.g. `.reqs/.git.md`) | Draft, Accepted or Superseded. Plan owns intent; Code may produce drafts in Technical Composition. The human approves substantive changes. |
+| Actual | The declared actualisation path, such as folder-local `.git.md` | Draft, Active or Superseded, with optional revision-bound feature evidence. QA derives and reconciles from source. |
 
 In projects adopting the paired folder layout, `.reqs/.git.md` describes planned
 behaviour and the adjacent source-folder `.git.md` describes actualised behaviour.
@@ -52,9 +52,11 @@ guidance below continue to apply in non-adopting projects.
 ## Adopted opening and target clauses
 
 Use `# Brief — <Name>` followed by a blank line and these bold-field lines in order:
-`Scope`, `Domain`, `Authority`, `Status`. Target status is
-`Design <enum>` and Actual status is `Build <enum>`, with the enum in inline code.
-Use the Design and Build vocabularies in `gpt_env.agent_workflow.md`.
+`Scope`, `Domain`, `Authority`, `Status`. Target uses `Draft`, `Accepted` or
+`Superseded`; Actual uses `Draft`, `Active` or `Superseded`, with the enum in
+inline code. Use the common document lifecycle in `gpt_env.agent_workflow.md`.
+An Active Actual describes what exists; implementation coverage and validation
+are separate revision-bound evidence, not document statuses.
 The required shared headings are `What it is`, `Core Loop`, `Driving Values` and
 `Responsibilities`. Include a central gate, output resolution or user loop where
 it carries information. A responsibility can belong to a domain, component, role
@@ -90,7 +92,7 @@ Use the smallest scope that is honest. Do not scope to Domain when the work is r
 
 ---
 
-## Structure
+## Structure (legacy non-adopting projects)
 
 ```md
 # Brief — <Feature Name>

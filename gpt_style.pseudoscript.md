@@ -70,8 +70,21 @@ draft changes may evolve freely within scope; approved requirements change throu
 the existing amendment lifecycle. Do not introduce a second contract syntax.
 
 Agents interpret meaning: trace normal and interrupted lifecycles, ownership,
-state transfer, dependencies and invariants. Implementation and independent QA
-still inspect executable source and runtime evidence.
+state transfer, dependencies and invariants. Review planned composition using
+applicable software-quality principles (single source of truth, coupling, cohesion,
+separation of responsibilities, duplication and lifecycle consistency) to discover
+architectural defects before implementation. Assess design evidence, not invented
+runtime measurements or source-quality scores. Structural linking is mechanical;
+architectural assessment is semantic. Apply the same principles to actualised maps,
+then inspect executable source and runtime evidence for implementation QA.
+
+Pseudoscript is a design tree, not a prescribed API or enforcement structure.
+Operations and regions may be extracted, combined, renamed or implemented through
+other private structures; do not require signatures, visibility or exact method
+boundaries merely to mirror the design. Preserve approved intent and reconcile
+live references when maps change. Binding behavioural or architectural invariants
+belong in explicit prose Target clauses; a Pseudoscript declaration or relation
+is not itself a new requirement.
 
 ## Evolution
 
