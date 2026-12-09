@@ -125,6 +125,14 @@ selectively into the owning `.reqs/`. Keep draft clauses visibly Draft. Capture
 Confirmed, Delegated, Investigate and Open decisions with the appropriate owner.
 Use a bounded research brief when evidence must settle a choice.
 
+When Technical Composition is adopted, Plan develops the intended responsibilities,
+boundaries, flows and decisions with the human. Hand Code the agreed source material,
+composition scope, constraints, unresolved questions and expected artifacts. Code
+produces the repository's planned pair in Technical Composition mode, before source
+exists if appropriate. Review its output with the human and resolve material design
+questions; Plan retains design authority, not exclusive authorship of draft files.
+This is a design handoff, not an implementation Ready gate.
+
 Use `gpt_brief.task.md` for Milestone, Epic and Task. Give milestones capability
 gates, give epics cohesive integration and human review boundaries, and seed
 nested tasks when useful. Lead can derive further work within approved bounds.

@@ -46,12 +46,15 @@ project. The entry document declares the layout and supported Pseudoscript revis
 ```
 
 Both technical maps use Pseudoscript; they differ in authority, not notation.
-Plan composes the planned maps across relevant domains, and Code/QA derive the
+Plan develops design and hands Code the scoped intent. Code composes the planned
+maps across relevant domains in Technical Composition mode; Code/QA derive the
 actualised maps from source. Use the maps as a compact, navigable system view;
 load the applicable authority and follow relationships across scope as needed.
 Do not infer runtime conformance or completeness from that view alone.
 
-Draft `.reqs/` content may evolve freely in the design workstream. Approve the
+Draft `.reqs/` content may evolve freely in the design workstream. Retarget affected
+live references whenever definitions are renamed or moved; retain revision-pinned
+historical references. Passing structural checks never grants amendment authority. Approve the
 applicable behavioural and explicitly contractual technical clauses before dependent
 implementation; protect the approved baseline. Keep unresolved experiments and open
 choices visible. Route requirement changes during delivery through Lead and Plan to
@@ -65,8 +68,9 @@ projects retain their existing layouts and need not migrate their maps.
 
 ### Authority and discovery
 
-Plan drafts Target briefs in the owning domain's `.reqs/`. The human approves
-substantive changes. QA owns Actual behaviour, and Code maintains the observed
+Plan owns Target design in the owning domain's `.reqs/`; in Technical Composition
+Code produces draft artifacts from Plan's handoff. The human approves substantive
+changes. QA owns Actual behaviour, and Code maintains the observed
 implementation map with QA reconciliation. Follow project-declared actualisation
 paths, including the language-native one-file option. Design lives in Target.
 Build lives at the declared actualisation path. Record feature-level observations
@@ -75,9 +79,10 @@ delivery briefs. Generate combined views. Check source before inferring Build
 from the presence or absence of a document.
 
 Start from the approved Git revision and declared domain roots. Enumerate
-tracked targets and applicable planned technical maps including hidden paths. For each touched domain read applicable
-ancestor and local targets and follow explicit references needed by the change.
-Track visited path-and-anchor or symbol pairs. Ancestors constrain their scope. Descendants
+tracked targets and applicable planned technical maps including hidden paths. For
+each touched domain read applicable ancestor and local targets and follow explicit
+references needed by the change. Track visited path-and-anchor or symbol pairs.
+Ancestors constrain their scope. Descendants
 can refine within those constraints. Contradictory confirmed clauses and missing
 relevant references block dependent work. Resolve ownership explicitly. Repeat
 discovery before crossing another seam and check both sides of a move. Record the

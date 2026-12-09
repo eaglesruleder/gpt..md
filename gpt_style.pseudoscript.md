@@ -64,6 +64,11 @@ or claim that a resolved relation proves semantic correctness. A relation cycle
 is not automatically an execution cycle. Generate indexes and dependency views
 rather than maintain duplicate maps.
 
+Renaming or relocating a definition requires retargeting affected live references
+and rechecking the composition. The linker's result checks integrity, not authority:
+draft changes may evolve freely within scope; approved requirements change through
+the existing amendment lifecycle. Do not introduce a second contract syntax.
+
 Agents interpret meaning: trace normal and interrupted lifecycles, ownership,
 state transfer, dependencies and invariants. Implementation and independent QA
 still inspect executable source and runtime evidence.

@@ -31,7 +31,7 @@ and lint.
 
 | Variant | Where | Status and writer |
 |---|---|---|
-| Target | Behaviour brief in the owning domain's `.reqs/` (e.g. `.reqs/.git.md`) | Design only. Plan drafts and the human approves substantive changes. |
+| Target | Behaviour brief in the owning domain's `.reqs/` (e.g. `.reqs/.git.md`) | Design only. Plan owns intent; Code may produce drafts in Technical Composition. The human approves substantive changes. |
 | Actual | The declared actualisation path, such as folder-local `.git.md` | Build status and optional revision-bound feature evidence. QA derives and reconciles from source. |
 
 In projects adopting the paired folder layout, `.reqs/.git.md` describes planned
@@ -204,7 +204,7 @@ Not an implementation map — that lives in the In-Repo Doc.
 
 ## Production
 
-In adopting projects, Plan authors the Target and QA produces the Actual independently. The legacy production guidance below applies to the legacy layout.
+In adopting projects, Plan owns Target design; Code may draft the Target from Plan's handoff in Technical Composition. QA produces the Actual independently. The legacy production guidance below applies to the legacy layout.
 
 Feature Briefs are produced in **planning chat** using `gpt_task.plan.md` Mode B, or extracted by **QA** cold from code at the start of a review session.
 
