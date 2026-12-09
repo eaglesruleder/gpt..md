@@ -517,9 +517,10 @@ are mechanical and so are the checks. Automate at least:
 - **the checker exits non-zero**, so it can gate a merge rather than being run when someone
   remembers.
 
-**Generate roll-ups; never store them.** A printed summary — counts per axis, outstanding validation
-gates, documents whose build is ahead of their settled design — is free and always current. The same
-summary written into a file is one more copy of live status to drift.
+**Generate roll-ups; never store them.** Summarise document lifecycle statuses, revision-bound
+implementation coverage and outstanding validation gates from their owning artifacts. In legacy
+projects, generate counts per status axis. Do not infer build coverage from document status.
+A stored copy of live status or evidence can drift.
 
 **A cold read is worth buying periodically.** Export the documentation corpus and have a reader with
 no prior context assess it. They will find the things familiarity hides — most reliably, a stale
