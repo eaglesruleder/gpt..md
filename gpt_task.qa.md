@@ -49,8 +49,9 @@ The source-review objectives and ratings below apply only to implementation revi
 4. Reveal the persisted Actual and planned technical maps where applicable. Reconcile
    Actual against the cold source observations. Compare planned Pseudoscript against
    the independently derived behavioural model. Where both Target and Actual exist,
-   assess conformance to applicable approved requirements. Draft requirements are
-   reviewed for design coherence, not treated as approved implementation obligations.
+   record differences; reserve approved conformance judgement for pass 6. Draft
+   requirements are reviewed for design coherence, not treated as approved
+   implementation obligations.
 5. Compose relevant domains and trace producers, consumers, authoritative state,
    normal and interrupted transitions and proof methods. Find overlapping or unowned
    state, missing contracts, contradictory invariants, actual dependency deadlocks
@@ -58,8 +59,12 @@ The source-review objectives and ratings below apply only to implementation revi
    sequence or state diagrams where they help; reuse principles from
    `gpt_brief.rust_uml.md` without inheriting Rust source conventions. Different
    private realisations may satisfy the same design.
-6. Reveal scope acceptance, approved revision and submitted proof. Check document
-   structure and explicit relationships using available lint/link checks. Inspect
+6. Reveal scope acceptance, approved revision and submitted proof. Resolve the
+   applicable approved clauses at that revision. If the requirements interpreted
+   in pass 3 differ from the approved baseline, repeat the independent intended-model
+   pass for that baseline before assessing conformance. Where source exists, assess
+   conformance against those approved clauses. Check document structure and explicit
+   relationships using available lint/link checks. Inspect
    source and runtime evidence where applicable; rerun checks invalidated by a
    changed candidate. A declared design gap is not a broken link or runtime defect.
    Report unavailable or unrun checks as pending, not passed.
