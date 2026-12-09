@@ -29,6 +29,40 @@ Milestone → Epic → Task. **Validation** proceeds through specification
 composition, Task QA, Epic QA and human CR. Owners and delivery slices may
 cross-cut one another. The parent delivery brief owns child order.
 
+### Technical composition (optional)
+
+A project may adopt pre-implementation Technical Composition for new domains or
+substantial changes. Establish the intended source hierarchy and compose planned
+behaviour and Pseudoscript maps before requiring executable source or a platform
+project. The entry document declares the layout and supported Pseudoscript revision
+(`gpt_style.pseudoscript.md`). Hoard-style paired domains use:
+
+```text
+<domain>/
+    .reqs/.git.md   planned behaviour
+    .reqs/.gpt.md   planned technical composition
+    .git.md        actualised behaviour
+    .gpt.md        actualised implementation
+```
+
+Both technical maps use Pseudoscript; they differ in authority, not notation.
+Plan composes the planned maps across relevant domains, and Code/QA derive the
+actualised maps from source. Use the maps as a compact, navigable system view;
+load the applicable authority and follow relationships across scope as needed.
+Do not infer runtime conformance or completeness from that view alone.
+
+Draft `.reqs/` content may evolve freely in the design workstream. Approve the
+applicable behavioural and explicitly contractual technical clauses before dependent
+implementation; protect the approved baseline. Keep unresolved experiments and open
+choices visible. Route requirement changes during delivery through Lead and Plan to
+human approval under the amendment rules below. Do not update planned maps to match
+defective code or freeze illustrative private method structure as a requirement.
+
+Structural composition checks and independent semantic review precede approval of
+dependent work. A declared gap can pass structural checks but blocks a dependent
+Ready task when material. No runtime proof is claimed by composition. Unadopted
+projects retain their existing layouts and need not migrate their maps.
+
 ### Authority and discovery
 
 Plan drafts Target briefs in the owning domain's `.reqs/`. The human approves
@@ -41,9 +75,9 @@ delivery briefs. Generate combined views. Check source before inferring Build
 from the presence or absence of a document.
 
 Start from the approved Git revision and declared domain roots. Enumerate
-tracked targets including hidden paths. For each touched domain read applicable
+tracked targets and applicable planned technical maps including hidden paths. For each touched domain read applicable
 ancestor and local targets and follow explicit references needed by the change.
-Track visited path-and-anchor pairs. Ancestors constrain their scope. Descendants
+Track visited path-and-anchor or symbol pairs. Ancestors constrain their scope. Descendants
 can refine within those constraints. Contradictory confirmed clauses and missing
 relevant references block dependent work. Resolve ownership explicitly. Repeat
 discovery before crossing another seam and check both sides of a move. Record the
@@ -76,8 +110,10 @@ appropriate and record dispositions in the epic. Retain proof through PR and
 revision links.
 
 Code and Lead load the selected branch, task, Read First inputs and approved
-Targets before execution. **QA loading exception:** specification QA reads
-requirements in isolation. Implementation QA first receives source scope and
+Targets before execution, including applicable planned technical contracts where
+adopted. **QA loading exception:** specification QA reads requirements in isolation.
+For paired maps, first derive the behavioural model without the planned technical
+map; then reveal the technical composition and compare. Implementation QA first receives source scope and
 the exact candidate revision. Withhold task rationale, targets, saved actualisation
 and Code evidence until cold observations and labels are recorded. Then reveal
 the comparison and proof inputs. Use a separate context for independent review.
@@ -90,7 +126,9 @@ inputs, permissions, budgets and recovery. A role file supplies behaviour.
 
 ### Governance and Kickoff
 
-The adopting project owns a small versioned parser/checker and trusted CI. Use
+The adopting project owns a small versioned parser/checker and trusted CI. Shared
+framework tooling may supply the checker, pinned by the project with its own path
+and policy configuration. Project-local trusted enforcement remains required. Use
 the opening contracts in the brief formats. Pin supported schema and declared
 paths in protected configuration. Enumerate tracked Git files, including dot
 directories. Reject missing history, missing inputs and malformed data. Before
@@ -100,8 +138,8 @@ unattended Kickoff, prove these controls on the landing surfaces.
 |---|---|
 | Isolation | Inspect the integrated candidate tree for a main-bound PR. Reject any tracked root `.tasks` path or descendant. Permit nested pending tasks and root task packets on task/epic branches. |
 | Target and governance | Compare merge base to PR head with rename detection off. Cover root and nested `.reqs/` and project-declared governance paths. Require a current approved base and verify the integrated tree against approved target content, including deletions and moves. Gate exceptions with trusted human approval at the reviewed revision. |
-| Openings and sections | Validate headers, enum ownership, scope-specific fields and required sections for Target, Actual, implementation map and all delivery scopes at their declared paths. |
-| References | Resolve required local links and scope, parent, child and dependency paths. Resolve clause fragments to unique H3 slugs. Resolve historical links and Origin against their named Git revision. Reject missing or ambiguous identities. |
+| Openings and sections | Validate headers, enum ownership, scope-specific fields and required sections for Target, Actual, planned and actualised implementation maps (as adopted) and all delivery scopes at their declared paths. |
+| References | Resolve required local links and scope, parent, child and dependency paths. Resolve clause fragments to unique H3 slugs. Resolve historical links and Origin against their named Git revision. Reject missing or ambiguous identities. Where Pseudoscript is adopted, resolve explicit symbol relationships under the declared grammar; report declared gaps separately from broken references. |
 | Accounting | Compare pending and active sets before and after the PR. Match each removal to one recorded activation or authorised disposition. Require Origin, reviewed revision, landing and evidence references where applicable. Verify the final main-bound tree as well as interim task/epic candidates. |
 
 Run the check from a trusted definition the implementation identity cannot

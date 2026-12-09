@@ -33,13 +33,50 @@ An In-Repo Doc evolves when the feature's mechanics or implementation shape chan
 
 ---
 
+## Planned and actualised maps
+
+Projects may explicitly adopt Pseudoscript (`gpt_style.pseudoscript.md`) for both
+maps. In the paired layout, paths distinguish their authority:
+
+| Path relative to the owning domain | Role |
+|---|---|
+| `.reqs/.git.md` | Planned behaviour (Target Feature Brief) |
+| `.reqs/.gpt.md` | Planned technical composition, authored by Plan |
+| `.git.md` | Actualised behaviour, derived by QA |
+| `.gpt.md` | Actualised implementation map, maintained by Code and reconciled by QA |
+
+The planned map describes candidate types, state ownership, boundaries, operations
+and relationships before implementation exists. It may deliberately leave local
+behaviour, experiments and dependencies unresolved. The actualised map describes
+source as it exists, including genuine gaps; it must not silently inherit planned
+behaviour. Both technical maps use the same Pseudoscript notation. For a language-native
+one-file actualisation layout, retain the declared actual map path and use the same
+notation in its implementation section if adopted.
+
+The maps should be dense enough that an agent can load all relevant technical
+maps across a domain or dependency scope and understand the system before opening
+source. Aim for roughly one tenth of the equivalent source-reading token cost
+where practical; this is an aspiration, not a coverage or correctness metric.
+Follow explicit relationships, then inspect source at the affected seams. Neither
+map replaces source inspection for implementation or independent QA.
+
+Approved behavioural clauses and explicitly approved technical contracts are
+requirements. Illustrative private implementation, experiments and delegated choices
+are not automatically contractual. Code may choose better implementations within the
+approved boundaries; changes to protected requirements go through Lead and Plan.
+Retain planned maps as the governed design baseline, not as a second copy of actual
+source. See `gpt_env.agent_workflow.md`.
+
 ## Opening contract
 
 For lint, require the title `# Doc — <Name>`, a blank line, then the bold fields
 `Scope`, `Domain`, `Status` in order. Use the values below. Require H2 `Summary`
 and `Implementation`, with the Summary fields below. This contract applies to
-the implementation map at the path declared by the project, including its one-file
-layout when adopted. Keep trivial domains compact.
+the actualised implementation map at the path declared by the project, including its
+one-file layout when adopted. A planned map uses the same title, Scope, Domain,
+Summary and Implementation sections, with `Status` set to `Design` and the design
+enum in inline code (see `gpt_env.agent_workflow.md`). Its state and rules describe
+intent, not observed facts. Keep trivial domains compact.
 
 ## Structure
 
@@ -183,7 +220,7 @@ Use `// #region` comment markers to show file-level region grouping without brea
 
 ## Production
 
-In-Repo Docs are produced in **planning chat** using `gpt_task.plan.md` or during a **QA pass** after a feature reaches a stable shape.
+Planned maps are produced in **planning chat** using `gpt_task.plan.md`, including before source exists. Actualised In-Repo Docs are produced from source by Code or during a **QA pass** after a feature reaches a stable shape. The following production guidance concerns actualised maps.
 
 **Filename convention:** bare `.gpt.md` for adopting Unity projects, otherwise `<feature>.gpt.md` — or `<feature>.git.md` under the one-file layout above — placed in the feature's source folder.
 Use the feature name, not the class name — `compostpile.gpt.md`, not `BECompostpile.gpt.md`.

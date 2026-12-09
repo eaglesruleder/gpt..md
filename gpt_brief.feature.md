@@ -31,8 +31,16 @@ and lint.
 
 | Variant | Where | Status and writer |
 |---|---|---|
-| Target | Markdown in the owning domain's `.reqs/` | Design only. Plan drafts and the human approves substantive changes. |
+| Target | Behaviour brief in the owning domain's `.reqs/` (e.g. `.reqs/.git.md`) | Design only. Plan drafts and the human approves substantive changes. |
 | Actual | The declared actualisation path, such as folder-local `.git.md` | Build status and optional revision-bound feature evidence. QA derives and reconciles from source. |
+
+In projects adopting the paired folder layout, `.reqs/.git.md` describes planned
+behaviour and the adjacent source-folder `.git.md` describes actualised behaviour.
+The companion `.reqs/.gpt.md` is the planned technical map, not a second behaviour
+brief; the adjacent `.gpt.md` maps actualised implementation. See
+`gpt_brief.repo.md` for the technical pair and `gpt_env.agent_workflow.md` for
+approval and amendment. Drafts may evolve during composition; approved requirements
+remain authoritative until amended.
 
 Actual describes what runs, even when it diverges from the Target. Keep observed
 implementation rules in the In-Repo Doc and conformance findings in QA and delivery
