@@ -226,7 +226,10 @@ When not to update one:
 
 ## Consumption
 
-For adopted layouts, Plan and Code use the Target as intent. Code uses the Actual for orientation. QA loads both only after cold extraction and reconciles the Actual.
+For adopted layouts, Plan and Code use the Target as intent. Code uses Actual for
+orientation. QA independently interprets behavioural requirements and, where source
+exists, cold-derives Actual before comparison; follow the staged evidence passes
+in `gpt_task.qa.md`. Reconcile only the declared Actual paths against source.
 
 For legacy layouts:
 

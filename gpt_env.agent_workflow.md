@@ -25,8 +25,9 @@ modes. In adopted projects, the status ownership here supersedes the legacy
 combined status line.
 
 **Specification** uses Domain → Feature → Subsystem. **Delivery** uses
-Milestone → Epic → Task. **Validation** proceeds through specification
-composition, Task QA, Epic QA and human CR. Owners and delivery slices may
+Milestone → Epic → Task. **Validation** uses the common evidence-driven QA procedure in `gpt_task.qa.md`
+at specification/domain, Task, Epic and Milestone scopes, with human CR and product
+gates as applicable. Owners and delivery slices may
 cross-cut one another. The parent delivery brief owns child order.
 
 ### Technical composition (optional)
@@ -62,7 +63,7 @@ human approval under the amendment rules below. Do not update planned maps to ma
 defective code or freeze illustrative private method structure as a requirement.
 
 Structural composition checks and independent semantic review precede approval of
-dependent work. A declared gap can pass structural checks but blocks a dependent
+dependent work, using the applicable evidence passes in `gpt_task.qa.md`. A declared gap can pass structural checks but blocks a dependent
 Ready task when material. No runtime proof is claimed by composition. Unadopted
 projects retain their existing layouts and need not migrate their maps.
 
@@ -116,12 +117,17 @@ revision links.
 
 Code and Lead load the selected branch, task, Read First inputs and approved
 Targets before execution, including applicable planned technical contracts where
-adopted. **QA loading exception:** specification QA reads requirements in isolation.
-For paired maps, first derive the behavioural model without the planned technical
-map; then reveal the technical composition and compare. Implementation QA first receives source scope and
-the exact candidate revision. Withhold task rationale, targets, saved actualisation
-and Code evidence until cold observations and labels are recorded. Then reveal
-the comparison and proof inputs. Use a separate context for independent review.
+adopted. **QA loading exception:** stage inputs according to the evidence passes
+in `gpt_task.qa.md`. Initially provide candidate revision, scope and artifact paths,
+not task rationale, comparison content or submitted proof. Where source exists,
+provide source alone for recorded cold Actual observations and labels. Where
+behavioural requirements exist, provide those alone for the independent intended
+model, withholding planned technical and Actual maps; isolate the passes in fresh
+contexts if prior exposure would contaminate either model. Only after the applicable
+cold observations are recorded reveal comparison artifacts, gate expectations and
+proof. Design-only scopes do not require a source pass; mixed scopes retain both
+independent passes. The runner must preserve staged disclosure, and separate QA
+context from artifact authorship.
 
 On restart reconcile the recorded branch, base, head, owner, open PR and landed
 state with Git and the host before dispatch. Finish bookkeeping for an already

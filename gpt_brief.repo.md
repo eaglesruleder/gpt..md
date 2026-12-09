@@ -271,9 +271,9 @@ When not to update one:
 - reduces the need to scan unfamiliar code before making changes
 
 **By QA** (`gpt_task.qa.md`):
-- used as the implementation shape reference when reviewing changes
-- QA checks that changed methods still match the step structure and that rules still hold
-- also used to identify when the doc itself has drifted and needs updating
+- reveal the planned map after independent behavioural interpretation; assess design coherence
+- reveal the actualised map after cold source observation; check shape, rules and drift
+- follow the staged evidence passes in `gpt_task.qa.md`; reconcile Actual only against source
 
 **By Plan** (`gpt_task.plan.md`):
 - read when planning changes to an existing feature to understand current implementation scope
