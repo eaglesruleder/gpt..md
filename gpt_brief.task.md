@@ -70,11 +70,14 @@ Task sections below when they add execution value.
 
 ### Target contracts and Ready
 
-List applicable file-and-clause links with `Full`, `Partial` (state the exact
+List applicable file-and-clause links, including approved prose architectural
+constraints where relevant, with `Full`, `Partial` (state the exact
 extent), `Preserve` or `Consume/Dependency`. Preserve and Consume do not count as
 new fulfilment. Milestones link the outcome and preservation scope. Epics link
 their cross-domain subset. Tasks select the clauses in play and add task-local
-integration acceptance and proof. If there is genuinely no target (for example
+integration acceptance and proof. In Read First include the applicable planned maps
+and relevant actualised maps for orientation; a navigational symbol link alone does
+not establish a new requirement. If there is genuinely no target (for example
 a foundation task), say `None` and give the reason.
 
 Ready requires approved applicable intent, known parent and base for executable

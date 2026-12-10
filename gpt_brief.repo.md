@@ -3,16 +3,16 @@ This gpt_brief..md file defines the structure and content expectations for an In
 # In-Repo Doc
 
 ## Purpose
-An In-Repo Doc is a folder artifact, not a task document or planning record.
+An In-Repo Doc is a standing folder artifact, not a task document or transient planning record. In adopting projects it can describe planned or actualised software structure.
 
 Its examples are Vintage Story-flavoured (C#, engine ticks), but the structure fits any product domain, game or app — read *player* as *player or user*.
 
-It captures **what a feature is and how it is implemented** in the most compressed form that remains useful — a tight summary header followed by a pseudocode body that reflects the actual shape of the code.
+It captures **what a domain, feature or subsystem is and how it is structured** in the most compressed form that remains useful — a tight summary followed by a technical map. Planned maps express intended software; actualised maps reflect source.
 
 It sits between a Feature Brief and the source code itself:
 - more concrete than a Feature Brief
 - far denser than prose documentation
-- grounded in implementation, not just intent
+- grounded in agreed intent for planned maps, in source for actualised maps
 
 It lives in the feature's source folder in the repo. **The extension depends on what the language already gives you**, and the two layouts are not interchangeable:
 
@@ -29,32 +29,85 @@ It is consumed by Code as cheap standing context, by QA as the implementation-sh
 
 Target compression is **80–90% pseudocode, 10–20% prose** — compact enough to be cheap AI context and fast human orientation, not a substitute for reading the code but a reliable map of it.
 
-An In-Repo Doc evolves when the feature's mechanics or implementation shape change meaningfully. The Code session that changes the mechanics is its primary updater; QA reconciles it against the code each review as a backstop and corrects drift (see `gpt_task.qa.md`).
+An actualised In-Repo Doc evolves when the feature's mechanics or implementation shape change meaningfully. Code is its primary updater; QA reconciles it against source (see `gpt_task.qa.md`). Planned maps evolve through the design lifecycle below.
 
 ---
+
+## Planned and actualised maps
+
+Projects may explicitly adopt Pseudoscript (`gpt_style.pseudoscript.md`) for both
+maps. In the paired layout, paths distinguish their authority:
+
+| Path relative to the owning domain | Role |
+|---|---|
+| `.reqs/.git.md` | Planned behaviour (Target Feature Brief) |
+| `.reqs/.gpt.md` | Planned technical composition, produced by Code from Plan's design |
+| `.git.md` | Actualised behaviour, derived by QA |
+| `.gpt.md` | Actualised implementation map, maintained by Code and reconciled by QA |
+
+The planned map describes candidate types, state ownership, boundaries, operations
+and relationships before implementation exists. It may deliberately leave local
+behaviour, experiments and dependencies unresolved. The actualised map describes
+source as it exists, including genuine gaps; it must not silently inherit planned
+behaviour. Both technical maps use the same Pseudoscript notation. For a language-native
+one-file actualisation layout, retain the declared actual map path and use the same
+notation in its implementation section if adopted.
+
+The maps should be dense enough that an agent can load all relevant technical
+maps across a domain or dependency scope and understand the system before opening
+source. Aim for roughly one tenth of the equivalent source-reading token cost
+where practical; this is an aspiration, not a coverage or correctness metric.
+Follow explicit relationships, then inspect source at the affected seams. Neither
+map replaces source inspection for implementation or independent QA.
+
+Approved prose Target clauses define requirements, including binding architectural
+invariants. Pseudoscript describes design and supports early software-quality review;
+its symbols, signatures and private structure are not independently contractual.
+Code may choose better implementations within approved boundaries; changes to
+protected requirements go through Lead and Plan.
+Retain planned maps as the governed design baseline, not as a second copy of actual
+source. Renames and moves reconcile affected incoming and outgoing live links;
+permission to change the planned map depends on its lifecycle and approval status,
+not whether the linker passes. See `gpt_env.agent_workflow.md`.
 
 ## Opening contract
 
 For lint, require the title `# Doc — <Name>`, a blank line, then the bold fields
-`Scope`, `Domain`, `Status` in order. Use the values below. Require H2 `Summary`
-and `Implementation`, with the Summary fields below. This contract applies to
-the implementation map at the path declared by the project, including its one-file
-layout when adopted. Keep trivial domains compact.
+`Scope`, `Domain`, `Status` in order and H2 `Summary` and `Implementation`.
+Use one structure for planned and actualised maps, including the declared one-file
+layout where adopted. The path determines the variant.
+
+| Field | Planned | Actualised |
+|---|---|---|
+| Scope | Domain, Feature or Subsystem | Domain, Feature or Subsystem |
+| Status | `Draft`, `Accepted` or `Superseded` | `Draft`, `Active` or `Superseded` |
+| Goal | Intended responsibility | Observed responsibility |
+| Lifecycle | Intended flow | Observed flow |
+| Rules | Intended constraints | Observed rules and constraints |
+| State | Prospective state | Observed state |
+| Implementation | Planned Pseudoscript | Source-grounded Pseudoscript |
+
+Use the common document lifecycle in `gpt_env.agent_workflow.md`, e.g.
+`**Status:** Draft`, with the enum in inline code. Status describes the document,
+not implementation coverage or validation. An Active map may accurately describe
+source that fulfils only part of Target. For unadopted legacy layouts retain their
+existing Feature/Subsystem scope, status and pseudocode convention until explicit
+adoption. Keep trivial domains compact.
 
 ## Structure
 
 ```md
 # Doc — <Feature Name>
 
-**Scope:** Feature | Subsystem
-**Domain:** <domain, e.g. wildfarm or oddform>
-**Status:** Draft | Active | Stable | Superseded
+**Scope:** Domain | Feature | Subsystem
+**Domain:** <owning domain>
+**Status:** `Draft`
 
 ---
 
 ## Summary
 
-**Goal:** One sentence. What this feature does in functional or mechanical system terms.
+**Goal:** One sentence. Intended or observed responsibility in functional or mechanical system terms.
 
 **Lifecycle:**
 1. <player or system action>
@@ -62,7 +115,7 @@ layout when adopted. Keep trivial domains compact.
 3. ...
 
 **Rules:**
-- <rule enforced by the current implementation>
+- <intended rule for planned maps / observed rule for actualised maps>
 - <hard constraint>
 - ...
 
@@ -72,8 +125,8 @@ layout when adopted. Keep trivial domains compact.
 
 ## Implementation
 
-### ClassName
-One line — what this class owns or is responsible for.
+### DefinitionName
+One line — what this definition owns or is responsible for.
 
 ```
 MethodName() — one-line purpose if not obvious from name
@@ -86,7 +139,7 @@ MethodName()
   #region step description
 ```
 
-### ClassName
+### AnotherDefinition
 ...
 
 ---
@@ -123,7 +176,8 @@ Bad: prose paragraph describing the same sequence. Terse steps only.
 
 ### Rules
 3–6 bullets. Constraint language only.
-Record what the current implementation enforces. Cite the Target for approved constraints.
+For planned maps record intended constraints and distinguish unsettled choices. For
+actualised maps record what source enforces; cite the Target for approved constraints.
 One rule per bullet. No elaboration.
 
 ### State
@@ -134,12 +188,16 @@ Omit Persisted if everything stored is always persisted.
 
 ## Implementation Section Rules
 
-### Class entries
-One class per heading. One-line purpose statement if the class name does not already make it obvious.
+### Named definitions
+Use meaningful names for types, components, traits, operations and state, not just
+classes. Group related definitions at the owning scope; use headings where helpful.
+Add a one-line purpose when the name alone is ambiguous.
 
-### Method entries
-Write each method as a pseudocode region skeleton.
-Follow `gpt_style.pseudocode.md` region-step conventions:
+### Operation entries
+For Pseudoscript adoption follow `gpt_style.pseudoscript.md`: express definitions,
+relationships and behavioural steps compactly, with gaps explicit in planned maps.
+For legacy maps use applied pseudocode skeletons. In both cases follow the
+region-step conventions in `gpt_style.pseudocode.md`:
 - region labels describe behaviour steps, not code fragments
 - prefer: require → resolve → apply → return
 - one region per meaningful step
@@ -183,7 +241,10 @@ Use `// #region` comment markers to show file-level region grouping without brea
 
 ## Production
 
-In-Repo Docs are produced in **planning chat** using `gpt_task.plan.md` or during a **QA pass** after a feature reaches a stable shape.
+Plan develops the intent and hands the requested composition to Code. Code produces
+the planned map in Technical Composition mode (`gpt_task.code.md`), including
+before source exists. Actualised maps are produced from source by Code or
+reconciled by QA. The following production guidance concerns actualised maps.
 
 **Filename convention:** bare `.gpt.md` for adopting Unity projects, otherwise `<feature>.gpt.md` — or `<feature>.git.md` under the one-file layout above — placed in the feature's source folder.
 Use the feature name, not the class name — `compostpile.gpt.md`, not `BECompostpile.gpt.md`.
@@ -213,9 +274,9 @@ When not to update one:
 - reduces the need to scan unfamiliar code before making changes
 
 **By QA** (`gpt_task.qa.md`):
-- used as the implementation shape reference when reviewing changes
-- QA checks that changed methods still match the step structure and that rules still hold
-- also used to identify when the doc itself has drifted and needs updating
+- reveal the planned map after independent behavioural interpretation; assess design coherence
+- reveal the actualised map after cold source observation; check shape, rules and drift
+- follow the staged evidence passes in `gpt_task.qa.md`; reconcile Actual only against source
 
 **By Plan** (`gpt_task.plan.md`):
 - read when planning changes to an existing feature to understand current implementation scope
@@ -227,7 +288,7 @@ When not to update one:
 
 ---
 
-## Example — compostpile.gpt.md (partial)
+## Example — compostpile.gpt.md (partial, legacy layout)
 
 ```md
 # Doc — CompostPile
@@ -306,7 +367,7 @@ TryAdd()
 - Summary section readable in under 15 seconds
 - Lifecycle makes the feature immediately graspable before reading any code
 - Rules are concrete enough for QA to check a change against
-- Pseudocode skeletons reflect the actual method step structure in the codebase
+- Planned Pseudoscript represents the intended structure and declares gaps; actualised maps reflect source
 - A new session can orient from this doc without reading full source files
 - Total doc fits in low token count — stays cheap as context
 
@@ -316,6 +377,6 @@ TryAdd()
 - Lifecycle becomes a prose paragraph instead of terse steps
 - Pseudocode skeletons are too vague to distinguish what each method actually does
 - Implementation section lists every method including trivial ones — becomes noise
-- Doc is written once and drifts silently from the real codebase shape
+- An actualised map drifts silently from source, or a planned map is silently changed to match source
 - Prose explanations replace region skeletons where pseudocode would be denser and clearer
 - Transcribes exact tokens the reader will grep — line numbers, serialization keys, index notation — instead of staying a behavioural map

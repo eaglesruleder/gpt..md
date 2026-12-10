@@ -20,30 +20,70 @@ Adopt explicitly in the project's entry document. Declare the pinned framework
 revision, applicable roles and platform guidance, role-specific load order,
 requirement roots, actualisation layout, delivery brief locations, runner and
 commands, and governance. The legacy sections below apply to projects retaining
-their existing layouts. Use the three independent dimensions of status in both
-modes. In adopted projects, the status ownership here supersedes the legacy
-combined status line.
+their existing layouts and legacy status axes. In adopted projects, use the common
+document lifecycle below instead of the legacy combined status line; preserve
+implementation coverage and validation as separate evidence.
 
 **Specification** uses Domain → Feature → Subsystem. **Delivery** uses
-Milestone → Epic → Task. **Validation** proceeds through specification
-composition, Task QA, Epic QA and human CR. Owners and delivery slices may
+Milestone → Epic → Task. **Validation** uses the common evidence-driven QA procedure in `gpt_task.qa.md`
+at specification/domain, Task, Epic and Milestone scopes, with human CR and product
+gates as applicable. Owners and delivery slices may
 cross-cut one another. The parent delivery brief owns child order.
+
+### Technical composition (optional)
+
+A project may adopt pre-implementation Technical Composition for new domains or
+substantial changes. Establish the intended source hierarchy and compose planned
+behaviour and Pseudoscript maps before requiring executable source or a platform
+project. The entry document declares the layout and supported Pseudoscript revision
+(`gpt_style.pseudoscript.md`). Hoard-style paired domains use:
+
+```text
+<domain>/
+    .reqs/.git.md   planned behaviour
+    .reqs/.gpt.md   planned technical composition
+    .git.md        actualised behaviour
+    .gpt.md        actualised implementation
+```
+
+Both technical maps use Pseudoscript; they differ in authority, not notation.
+Plan develops design and hands Code the scoped intent. Code composes the planned
+maps across relevant domains in Technical Composition mode; Code/QA derive the
+actualised maps from source. Use the maps as a compact, navigable system view;
+load the applicable authority and follow relationships across scope as needed.
+Do not infer runtime conformance or completeness from that view alone.
+
+Draft `.reqs/` content may evolve freely in the design workstream. Retarget affected
+live references whenever definitions are renamed or moved; retain revision-pinned
+historical references. Passing structural checks never grants amendment authority. Approve the
+applicable prose Target clauses, including architectural invariants, before dependent
+implementation; protect the approved baseline. Keep unresolved experiments and open
+choices visible. Route requirement changes during delivery through Lead and Plan to
+human approval under the amendment rules below. Do not update planned maps to match
+defective code or freeze illustrative private method structure as a requirement.
+
+Structural composition checks and independent semantic review precede approval of
+dependent work, using the applicable evidence passes in `gpt_task.qa.md`. A declared gap can pass structural checks but blocks a dependent
+Ready task when material. No runtime proof is claimed by composition. Unadopted
+projects retain their existing layouts and need not migrate their maps.
 
 ### Authority and discovery
 
-Plan drafts Target briefs in the owning domain's `.reqs/`. The human approves
-substantive changes. QA owns Actual behaviour, and Code maintains the observed
+Plan owns Target design in the owning domain's `.reqs/`; in Technical Composition
+Code produces draft artifacts from Plan's handoff. The human approves substantive
+changes. QA owns Actual behaviour, and Code maintains the observed
 implementation map with QA reconciliation. Follow project-declared actualisation
-paths, including the language-native one-file option. Design lives in Target.
-Build lives at the declared actualisation path. Record feature-level observations
-with revisions and keep execution status and acceptance gates with their owning
-delivery briefs. Generate combined views. Check source before inferring Build
-from the presence or absence of a document.
+paths, including the language-native one-file option. Use the common document
+lifecycle for planned and actualised artifacts. Record feature-level implementation
+coverage and validation with revisions; keep execution status and acceptance gates
+with their owning delivery briefs. Generate combined views. Do not infer build
+coverage from the presence or status of a document.
 
 Start from the approved Git revision and declared domain roots. Enumerate
-tracked targets including hidden paths. For each touched domain read applicable
-ancestor and local targets and follow explicit references needed by the change.
-Track visited path-and-anchor pairs. Ancestors constrain their scope. Descendants
+tracked targets and applicable planned technical maps including hidden paths. For
+each touched domain read applicable ancestor and local targets and follow explicit
+references needed by the change. Track visited path-and-anchor or symbol pairs.
+Ancestors constrain their scope. Descendants
 can refine within those constraints. Contradictory confirmed clauses and missing
 relevant references block dependent work. Resolve ownership explicitly. Repeat
 discovery before crossing another seam and check both sides of a move. Record the
@@ -76,11 +116,18 @@ appropriate and record dispositions in the epic. Retain proof through PR and
 revision links.
 
 Code and Lead load the selected branch, task, Read First inputs and approved
-Targets before execution. **QA loading exception:** specification QA reads
-requirements in isolation. Implementation QA first receives source scope and
-the exact candidate revision. Withhold task rationale, targets, saved actualisation
-and Code evidence until cold observations and labels are recorded. Then reveal
-the comparison and proof inputs. Use a separate context for independent review.
+Targets before execution, including applicable prose architectural constraints and
+planned technical maps where adopted. **QA loading exception:** stage inputs according to the evidence passes
+in `gpt_task.qa.md`. Initially provide candidate revision, scope and artifact paths,
+not task rationale, comparison content or submitted proof. Where source exists,
+provide source alone for recorded cold Actual observations and labels. Where
+behavioural requirements exist, provide those alone for the independent intended
+model, withholding planned technical and Actual maps; isolate the passes in fresh
+contexts if prior exposure would contaminate either model. Only after the applicable
+cold observations are recorded reveal comparison artifacts, gate expectations and
+proof. Design-only scopes do not require a source pass; mixed scopes retain both
+independent passes. The runner must preserve staged disclosure, and separate QA
+context from artifact authorship.
 
 On restart reconcile the recorded branch, base, head, owner, open PR and landed
 state with Git and the host before dispatch. Finish bookkeeping for an already
@@ -90,7 +137,9 @@ inputs, permissions, budgets and recovery. A role file supplies behaviour.
 
 ### Governance and Kickoff
 
-The adopting project owns a small versioned parser/checker and trusted CI. Use
+The adopting project owns a small versioned parser/checker and trusted CI. Shared
+framework tooling may supply the checker, pinned by the project with its own path
+and policy configuration. Project-local trusted enforcement remains required. Use
 the opening contracts in the brief formats. Pin supported schema and declared
 paths in protected configuration. Enumerate tracked Git files, including dot
 directories. Reject missing history, missing inputs and malformed data. Before
@@ -100,8 +149,8 @@ unattended Kickoff, prove these controls on the landing surfaces.
 |---|---|
 | Isolation | Inspect the integrated candidate tree for a main-bound PR. Reject any tracked root `.tasks` path or descendant. Permit nested pending tasks and root task packets on task/epic branches. |
 | Target and governance | Compare merge base to PR head with rename detection off. Cover root and nested `.reqs/` and project-declared governance paths. Require a current approved base and verify the integrated tree against approved target content, including deletions and moves. Gate exceptions with trusted human approval at the reviewed revision. |
-| Openings and sections | Validate headers, enum ownership, scope-specific fields and required sections for Target, Actual, implementation map and all delivery scopes at their declared paths. |
-| References | Resolve required local links and scope, parent, child and dependency paths. Resolve clause fragments to unique H3 slugs. Resolve historical links and Origin against their named Git revision. Reject missing or ambiguous identities. |
+| Openings and sections | Validate headers, enum ownership, scope-specific fields and required sections for Target, Actual, planned and actualised implementation maps (as adopted) and all delivery scopes at their declared paths. |
+| References | Resolve required local links and scope, parent, child and dependency paths. Resolve clause fragments to unique H3 slugs. Resolve historical links and Origin against their named Git revision. Reject missing or ambiguous identities. Where Pseudoscript is adopted, resolve explicit symbol relationships under the declared grammar; report declared gaps separately from broken references. |
 | Accounting | Compare pending and active sets before and after the PR. Match each removal to one recorded activation or authorised disposition. Require Origin, reviewed revision, landing and evidence references where applicable. Verify the final main-bound tree as well as interim task/epic candidates. |
 
 Run the check from a trusted definition the implementation identity cannot
@@ -241,7 +290,28 @@ A kind change is a rename. That is acceptable precisely because a kind change is
 being loud about — unlike task order, which changes routinely and therefore lives in the milestone
 rather than in a filename.
 
-### Status has three axes
+### Common document lifecycle (adopted specification workflow)
+
+Use one vocabulary for planned behaviour, planned technical composition, actualised
+behaviour and actualised implementation, including declared one-file layouts.
+
+| Status | Meaning | Applicable authority |
+|---|---|---|
+| `Draft` | Being developed or reconciled; not yet accepted or current. | Target or Actual |
+| `Accepted` | Approved intended design at its governed revision. | Target |
+| `Active` | Current, source-grounded account, reconciled by its owner. | Actual |
+| `Superseded` | Replaced; no longer the current document. | Target or Actual |
+
+Use a single inline-code enum in `**Status:**`. Planned maps become Accepted
+through the design approval process; Actual becomes Active when reconciled against
+source. A Draft amendment does not revoke an already approved revision. Do not create
+Actual maps for unbuilt designs; an Active Actual may truthfully describe an incomplete
+implementation. Record coverage against approved clauses and validation as separate
+revision-bound QA evidence, including pending named gates. Never infer implementation
+completion or runtime proof from document status. Delivery brief status remains owned
+by `gpt_brief.task.md`. Generate roll-ups instead of copying status or evidence.
+
+### Status has three axes (legacy non-adopting projects)
 
 A single `Status:` field answers three different questions at once, and they drift apart. Design
 docs state status on three independent axes:
@@ -424,9 +494,9 @@ drift, and the copy is usually the one a newcomer reads first. If a roll-up is g
 
 Two reconciliations are routinely missed and are worth naming:
 
-- **A `Status:` line that has gone stale is a defect.** A design doc saying "unbuilt" about something
-  that shipped is worse than no status at all: it is read as current and believed. Check the status
-  of every doc a change touches, not only its body.
+- **A `Status:` line that has gone stale is a defect.** An Active Actual that no longer reflects
+  source, or a legacy design doc saying "unbuilt" about something that shipped, misleads readers.
+  Check the status and evidence of every doc a change touches, not only its body.
 - **Durable knowledge must not be left in a Task Brief.** A brief that accumulated architecture — a
   layer split, a version-lane rule, a dead end — has that content reconciled out into the design doc
   or In-Repo Doc that owns it before the task is considered done. The brief keeps the execution
@@ -442,14 +512,15 @@ are mechanical and so are the checks. Automate at least:
 - **local links resolve** — across *every* tracked document, with missing binary assets reported
   separately from broken document links;
 - **exactly one top-level heading** per file;
-- **required header fields present and valid** — the kind, the status axes, and whatever else the
+- **required header fields present and valid** — the kind, the applicable document status or legacy axes, and whatever else the
   project's conventions declare mandatory;
 - **the checker exits non-zero**, so it can gate a merge rather than being run when someone
   remembers.
 
-**Generate roll-ups; never store them.** A printed summary — counts per axis, outstanding validation
-gates, documents whose build is ahead of their settled design — is free and always current. The same
-summary written into a file is one more copy of live status to drift.
+**Generate roll-ups; never store them.** Summarise document lifecycle statuses, revision-bound
+implementation coverage and outstanding validation gates from their owning artifacts. In legacy
+projects, generate counts per status axis. Do not infer build coverage from document status.
+A stored copy of live status or evidence can drift.
 
 **A cold read is worth buying periodically.** Export the documentation corpus and have a reader with
 no prior context assess it. They will find the things familiarity hides — most reliably, a stale

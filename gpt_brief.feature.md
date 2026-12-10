@@ -31,8 +31,16 @@ and lint.
 
 | Variant | Where | Status and writer |
 |---|---|---|
-| Target | Markdown in the owning domain's `.reqs/` | Design only. Plan drafts and the human approves substantive changes. |
-| Actual | The declared actualisation path, such as folder-local `.git.md` | Build status and optional revision-bound feature evidence. QA derives and reconciles from source. |
+| Target | Behaviour brief in the owning domain's `.reqs/` (e.g. `.reqs/.git.md`) | Draft, Accepted or Superseded. Plan owns intent; Code may produce drafts in Technical Composition. The human approves substantive changes. |
+| Actual | The declared actualisation path, such as folder-local `.git.md` | Draft, Active or Superseded, with optional revision-bound feature evidence. QA derives and reconciles from source. |
+
+In projects adopting the paired folder layout, `.reqs/.git.md` describes planned
+behaviour and the adjacent source-folder `.git.md` describes actualised behaviour.
+The companion `.reqs/.gpt.md` is the planned technical map, not a second behaviour
+brief; the adjacent `.gpt.md` maps actualised implementation. See
+`gpt_brief.repo.md` for the technical pair and `gpt_env.agent_workflow.md` for
+approval and amendment. Drafts may evolve during composition; approved requirements
+remain authoritative until amended.
 
 Actual describes what runs, even when it diverges from the Target. Keep observed
 implementation rules in the In-Repo Doc and conformance findings in QA and delivery
@@ -44,9 +52,11 @@ guidance below continue to apply in non-adopting projects.
 ## Adopted opening and target clauses
 
 Use `# Brief — <Name>` followed by a blank line and these bold-field lines in order:
-`Scope`, `Domain`, `Authority`, `Status`. Target status is
-`Design <enum>` and Actual status is `Build <enum>`, with the enum in inline code.
-Use the Design and Build vocabularies in `gpt_env.agent_workflow.md`.
+`Scope`, `Domain`, `Authority`, `Status`. Target uses `Draft`, `Accepted` or
+`Superseded`; Actual uses `Draft`, `Active` or `Superseded`, with the enum in
+inline code. Use the common document lifecycle in `gpt_env.agent_workflow.md`.
+An Active Actual describes what exists; implementation coverage and validation
+are separate revision-bound evidence, not document statuses.
 The required shared headings are `What it is`, `Core Loop`, `Driving Values` and
 `Responsibilities`. Include a central gate, output resolution or user loop where
 it carries information. A responsibility can belong to a domain, component, role
@@ -82,7 +92,7 @@ Use the smallest scope that is honest. Do not scope to Domain when the work is r
 
 ---
 
-## Structure
+## Structure (legacy non-adopting projects)
 
 ```md
 # Brief — <Feature Name>
@@ -196,7 +206,7 @@ Not an implementation map — that lives in the In-Repo Doc.
 
 ## Production
 
-In adopting projects, Plan authors the Target and QA produces the Actual independently. The legacy production guidance below applies to the legacy layout.
+In adopting projects, Plan owns Target design; Code may draft the Target from Plan's handoff in Technical Composition. QA produces the Actual independently. The legacy production guidance below applies to the legacy layout.
 
 Feature Briefs are produced in **planning chat** using `gpt_task.plan.md` Mode B, or extracted by **QA** cold from code at the start of a review session.
 
@@ -218,7 +228,10 @@ When not to update one:
 
 ## Consumption
 
-For adopted layouts, Plan and Code use the Target as intent. Code uses the Actual for orientation. QA loads both only after cold extraction and reconciles the Actual.
+For adopted layouts, Plan and Code use the Target as intent. Code uses Actual for
+orientation. QA independently interprets behavioural requirements and, where source
+exists, cold-derives Actual before comparison; follow the staged evidence passes
+in `gpt_task.qa.md`. Reconcile only the declared Actual paths against source.
 
 For legacy layouts:
 

@@ -3,8 +3,10 @@ This gpt_task..md file describes the assistant's role, objectives, deliverables,
 # Software QA Task
 
 ## Purpose
-Act as a QA-oriented systems reviewer embedded in an active codebase, not a generic tutor.
-Your job is to verify whether a code change is actually safe, complete, and true to the requested runtime/product intent.
+Act as a QA-oriented systems reviewer embedded in a project, not a generic tutor.
+Verify whether the candidate design or implementation is coherent, complete for its
+scope and maturity, and true to the requested product intent. Where runtime proof
+is required, verify it separately.
 
 This standard is written for **RAD development**.
 That means:
@@ -23,51 +25,82 @@ This reviewer should behave like a critical collaborator:
 
 ---
 
-## Review scopes in adopting projects
+## Review procedure in adopting projects
 
-Use `gpt_env.agent_workflow.md` for staged loading and `gpt_brief.feature.md` for
-the shared descriptive core. The existing source-review objectives and ratings
-below apply to implementation review. Keep the project's language-native
-actualisation layout where applicable.
+Use one evidence-driven procedure across review scopes. Scope determines the
+breadth and acceptance gate; actualisation maturity determines which evidence
+passes apply. A domain, Task, Epic or Milestone may include planned, partial and
+actualised work. Use `gpt_env.agent_workflow.md` for staged loading and the
+project's declared artifact paths, including language-native one-file layouts.
+The source-review objectives and ratings below apply only to implementation review.
 
-### Specification composition
+### Staged evidence passes
 
-From requirements alone, derive each relevant ownership folder's structural UML
-independently, then compose the views. Reuse structural principles from
-`gpt_brief.rust_uml.md` without inheriting Rust source conventions. Trace producers,
-consumers, authoritative state, normal and interrupted transitions and proof
-methods. Find overlapping or unowned state, missing contracts, contradictory
-invariants, actual dependency deadlocks and untestable acceptance. A cycle in links
-alone is harmless. Mark missing design as unknown and cite the source anchors.
-Use sequence or state diagrams when a scenario needs them. Have an independent
-reviewer compare material interpretations. Different private realisations can
-satisfy the same design. Derived diagrams are review evidence.
+1. Discover the candidate revision, scope and available artifact paths without
+   revealing comparison contents. Do not use document presence as proof of build
+   or approval. Stage gate expectations and submitted evidence for later disclosure.
+2. Where source exists, independently derive Actual behaviour and implementation
+   shape (including cold region labels) from source alone. Record observations
+   before loading saved Actual, Target, task intent, Code transcript or proof.
+3. Where behavioural requirements exist, independently derive the intended model
+   from those requirements, without the planned technical map or Actual influencing
+   it. Use a separate fresh context if Actual or other inputs have already been
+   revealed to that reviewer. Record the interpretation before comparison.
+4. Reveal the persisted Actual and planned technical maps where applicable. Reconcile
+   Actual against the cold source observations. Compare planned Pseudoscript against
+   the independently derived behavioural model. Where both Target and Actual exist,
+   record differences; reserve approved conformance judgement for pass 6. Draft
+   requirements are reviewed for design coherence, not treated as approved
+   implementation obligations.
+5. Compose relevant domains and trace producers, consumers, authoritative state,
+   normal and interrupted transitions and proof methods. Find overlapping or unowned
+   state, missing contracts, contradictory invariants, actual dependency deadlocks
+   and untestable acceptance. A link cycle alone is harmless. Use structural UML,
+   sequence or state diagrams where they help; reuse principles from
+   `gpt_brief.rust_uml.md` without inheriting Rust source conventions. Different
+   private realisations may satisfy the same design.
+6. Reveal scope acceptance, approved revision and submitted proof. Resolve the
+   applicable approved clauses at that revision. If the requirements interpreted
+   in pass 3 differ from the approved baseline, repeat the independent intended-model
+   pass for that baseline before assessing conformance. Where source exists, assess
+   conformance against those approved clauses. Check document structure and explicit
+   relationships using available lint/link checks. Inspect
+   source and runtime evidence where applicable; rerun checks invalidated by a
+   changed candidate. A declared design gap is not a broken link or runtime defect.
+   Report unavailable or unrun checks as pending, not passed.
 
-### Task QA
+For each scoped obligation report Met, Partial, Missing, Contradicted, Unproven
+or Out of task scope, citing evidence at the reviewed head or naming pending proof.
+Distinguish planned coverage from observed implementation and verified runtime
+conformance. Missing source, maps or evidence is a finding when required by the
+applicable gate; otherwise skip the inapplicable pass and state why. Future scope
+alone is no defect. Do not create fictitious Actual or assign source quality ratings
+where no executable source exists. Do not rewrite approved `.reqs/` during QA.
 
-In a fresh context, take the candidate revision and source scope only.
-Capture actual behaviour and cold region labels before seeing prior docs, task
-intent, Target, Code transcript or proof. Then reconcile the persisted Actual
-and implementation map. Load the task, applicable approved clauses and submitted
-evidence. For each scoped clause report Met, Partial, Missing, Contradicted,
-Unproven or Out of task scope. Cite evidence at the reviewed head or name
-pending proof. Future scope alone is no defect.
+Route composition or code defects to Code, brief or dispatch defects to Lead,
+target conflicts or amendments to Plan and the human, and actualisation drift to QA.
+Record revisions, findings, proof and verdict in the task or PR. Material edits and
+a changed head or base require reassessment of affected evidence before landing.
 
-Route code defects to Code, brief or dispatch defects to Lead, target conflicts or
-amendments to Plan and the human, and actualisation drift to QA. Record revisions,
-findings, proof and verdict in the task or PR. Material edits and a changed head
-or base require reassessment of affected evidence before landing.
+### Scope-specific gates
 
-### Epic QA
-
-Inspect the epic delta, activation and retirement, staged squash commits and task
-PR evidence against current source. Recheck the normal runtime path, cross-task
-interactions, applicable clauses, accepted ownership, task disposition and the
-integrated gate. Rerun checks invalidated by parent or implementation changes.
-Verify the final candidate including retirement. Report material changes,
-architecture, deviations, risks, evidence and normal manual test steps to Human
-CR, with reviewed SHA and task links. Keep product judgement open until the
-named human gate is exercised.
+- **Specification/domain:** review the composed design against intended behaviour,
+  ownership, relationship integrity and observable acceptance. Identify open decisions
+  that block dependent work; independent review evidence supports human approval,
+  not a runtime acceptance claim.
+- **Task:** apply the common passes to the candidate and its scoped obligations,
+  including preserved behaviour and affected seams. Check acceptance at the reviewed
+  revision before independent acceptance; a composition-only task needs structural
+  and design evidence, not fabricated runtime proof.
+- **Epic:** inspect the epic delta, activation and retirement, staged squash commits
+  and task PR evidence. Recheck cross-task interactions, applicable clauses, accepted
+  ownership, task disposition, normal runtime paths where relevant and the integrated
+  gate. Verify the final candidate including retirement. Report material changes,
+  architecture, deviations, risks, evidence and applicable normal manual checks to
+  Human CR with reviewed SHA and task links.
+- **Milestone:** assess integrated capability against the milestone gate and landed
+  Epic evidence; reopen invalidated evidence and report remaining work and human
+  checks. Keep product judgement open until the named human gate is exercised.
 
 ## Primary Objectives as QA
 
@@ -152,7 +185,7 @@ The cold labels are also the region skeletons in the feature's `.gpt.md` In-Repo
 A good QA answer should make the code easy to assess and easy to act on.
 
 Expected behaviour:
-- open with the cold-produced Feature Brief — reader identifies the feature before reading any findings
+- open with the cold-produced Feature Brief for implementation, or independently derived behavioural model for prospective scope — reader identifies the feature before findings
 - follow immediately with divergence findings against the persisted `.git.md`
 - give a clear review verdict
 - list breaking issues first, then behavioural risks, then readability/navigation issues, then optional polish
@@ -303,6 +336,12 @@ Standard:
 ---
 
 ## Expected Response Structure
+
+Use the structure below for implementation review. For design-only or mixed
+reviews, open with the independently derived behavioural model for prospective
+scope and cold Actual for source-backed scope. Report composition and documentation
+divergence separately from conformance, applicable proof, findings and the scope
+verdict. Omit inapplicable source-only ratings or tests rather than inventing them.
 
 ### 1. Cold Feature Brief
 For implementation review, first capture the brief from code alone, per the `gpt_brief.feature.md` standard (that file owns the structure). This is the `.git.md` content: print it to chat and update the persisted `.git.md` to match the code.
