@@ -58,7 +58,12 @@ The source-review objectives and ratings below apply only to implementation revi
    and untestable acceptance. A link cycle alone is harmless. Use structural UML,
    sequence or state diagrams where they help; reuse principles from
    `gpt_brief.rust_uml.md` without inheriting Rust source conventions. Different
-   private realisations may satisfy the same design.
+   private realisations may satisfy the same design. Do not demand formal state,
+   declaration, signature or relationship-effect syntax from Pseudoscript;
+   assess whether its self-describing expressions communicate the intended model.
+   Check explicit navigation under the declared revision separately from semantic
+   quality; in v0.2 a stale `?` is a structural error even if the anticipated
+   method is still absent.
 6. Reveal scope acceptance, approved revision and submitted proof. Resolve the
    applicable approved clauses at that revision. If the requirements interpreted
    in pass 3 differ from the approved baseline, repeat the independent intended-model

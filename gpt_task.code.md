@@ -38,8 +38,11 @@ implementation against a Ready Task; it can precede platform initialisation.
 - Express ownership, meaningful state, operations, cross-domain relationships and
   normal/interrupted lifecycles. Preserve agreed intent; identify gaps, experiments
   and conflicting decisions instead of inventing executable details.
-- Retarget affected references when definitions move or change. Run available
-  document lint and structural linking locally or through the project's CI; record
+- Retarget affected references when definitions move or change. Under v0.2,
+  reconcile incoming `?` dependencies across the composition when a class is
+  established, including unchanged callers. Keep ordinary pseudocode loose;
+  do not invent methods to satisfy links. Run available document lint and
+  structural linking locally or through the project's CI; record
   the reviewed revision and actual results. If unavailable, mark checks pending.
 - Return the changed artifacts, scope, material design questions and evidence to
   Plan and specification QA. Do not claim runtime proof, create fictitious Actual

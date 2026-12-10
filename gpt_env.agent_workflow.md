@@ -63,8 +63,12 @@ human approval under the amendment rules below. Do not update planned maps to ma
 defective code or freeze illustrative private method structure as a requirement.
 
 Structural composition checks and independent semantic review precede approval of
-dependent work, using the applicable evidence passes in `gpt_task.qa.md`. A declared gap can pass structural checks but blocks a dependent
-Ready task when material. No runtime proof is claimed by composition. Unadopted
+dependent work, using the applicable evidence passes in `gpt_task.qa.md`. Check the
+integrated composition under its declared Pseudoscript revision before accepting
+its PR. In v0.2, reconcile incoming stale `?` class dependencies across the whole
+indexed view when a class is established; broken imports and established `#`
+references are errors. A genuine declared gap can pass structural checks but
+blocks a dependent Ready task when material. No runtime proof is claimed by composition. Unadopted
 projects retain their existing layouts and need not migrate their maps.
 
 ### Authority and discovery
@@ -150,7 +154,7 @@ unattended Kickoff, prove these controls on the landing surfaces.
 | Isolation | Inspect the integrated candidate tree for a main-bound PR. Reject any tracked root `.tasks` path or descendant. Permit nested pending tasks and root task packets on task/epic branches. |
 | Target and governance | Compare merge base to PR head with rename detection off. Cover root and nested `.reqs/` and project-declared governance paths. Require a current approved base and verify the integrated tree against approved target content, including deletions and moves. Gate exceptions with trusted human approval at the reviewed revision. |
 | Openings and sections | Validate headers, enum ownership, scope-specific fields and required sections for Target, Actual, planned and actualised implementation maps (as adopted) and all delivery scopes at their declared paths. |
-| References | Resolve required local links and scope, parent, child and dependency paths. Resolve clause fragments to unique H3 slugs. Resolve historical links and Origin against their named Git revision. Reject missing or ambiguous identities. Where Pseudoscript is adopted, resolve explicit symbol relationships under the declared grammar; report declared gaps separately from broken references. |
+| References | Resolve required local links and scope, parent, child and dependency paths. Resolve clause fragments to unique H3 slugs. Resolve historical links and Origin against their named Git revision. Reject missing or ambiguous identities. Where Pseudoscript is adopted, resolve explicit navigation under the declared notation, including the whole-view stale-class dependency check in v0.2; report genuine declared gaps separately from broken or stale references. Do not lint free-form expressions. |
 | Accounting | Compare pending and active sets before and after the PR. Match each removal to one recorded activation or authorised disposition. Require Origin, reviewed revision, landing and evidence references where applicable. Verify the final main-bound tree as well as interim task/epic candidates. |
 
 Run the check from a trusted definition the implementation identity cannot
