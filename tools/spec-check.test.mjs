@@ -1,0 +1,32 @@
+import { checkSpecification } from './spec-check-core.mjs';
+function runFixtures(check){
+  const map=(body,compact=false)=>"# Doc — Test\n\n**Scope:** Domain\n**Domain:** Test\n**Status:** `Draft`\n\n## Summary\n\n**Goal:** Test\n"+(compact?"":"**Lifecycle:** test\n**Rules:** test\n**State:** test\n")+"\n## Implementation\n\n```pseudoscript\n"+body+"\n```\n";
+  const brief=(body="",compact=false)=>"# Brief — Test\n\n**Scope:** Domain\n**Domain:** Test\n**Authority:** Target\n**Status:** `Draft`\n\n## What it is\n\nTest\n"+(compact?"":"\n## Core Loop\n\nTest\n## Driving Values\n\nTest\n## Responsibilities\n\nTest\n")+body;
+  const pair=(name,body,compact=false)=>({[`${name}/.reqs/.gpt.md`]:map(body,compact),[`${name}/.reqs/.git.md`]:brief("",compact)});
+  const assert=(name,condition)=>{if(!condition)throw Error("Fixture failed: "+name);passed.push(name)};
+  const passed=[];
+  const a=pair("A","Anchor\n    DirectContents => items\n    CanAccept(item)\n    ControlContents\n    // Undefined: controller details");
+  const b=pair("B","@../../A/.reqs/.gpt.md\n\nCaller\n    Run()\n        #Anchor.CanAccept(this)\n        #Anchor.DirectContents\n        #Anchor.ControlContents\n        ?Future.Whatever()\n        // #Missing ignored\n        text = \"#Missing\"\n        #region run\n        v?.Member ?? other\n        v ? yes : no");
+  let r=check({...a,...b});assert("v0.2 explicit import, named fields, bare operations and lexical exclusions",r.errors.length===0&&r.counts.established===3&&r.counts.dependencies===1);
+  const noImport=pair("B","Caller\n    Run()\n        #Anchor.DirectContents");
+  assert("v0.2 requires visibility",check({...a,...noImport}).errors.some(e=>e.message.includes("not imported")));
+  assert("v0.3 unique global reference",check({...a,...noImport},{version:"0.3"}).errors.length===0);
+  const other=pair("C","Anchor\n    DirectContents");
+  assert("v0.3 rejects ambiguity",check({...a,...noImport,...other},{version:"0.3"}).errors.some(e=>e.message.includes("Ambiguous")));
+  assert("v0.3 import disambiguates",check({...a,...b,...other},{version:"0.3"}).errors.length===0);
+  assert("stale ? even without import or member",check({...a,...b,...pair("C","Future")}).errors.some(e=>e.message.includes("Stale")));
+  assert("missing member fails",check({...a,...pair("B","@../../A/.reqs/.gpt.md\nCaller\n    #Anchor.Missing()")}).errors.some(e=>e.message.includes("missing member")));
+  assert("bad import fails",check({...a,...pair("B","@../../Missing/.reqs/.gpt.md\nCaller")}).errors.some(e=>e.message.includes("Invalid import")));
+  assert("planned and Actual indexes isolated",check({...noImport,"A/.gpt.md":map("Anchor\n    DirectContents")},{version:"0.3"}).errors.some(e=>e.message.includes("Missing")));
+  const compact=pair("A","Anchor\n    DirectContents",true);
+  assert("compact headings accepted",check(compact,{profile:"compact"}).errors.length===0);
+  assert("classic headings retained",check(compact).errors.length>0);
+  assert("missing pair fails",check({"A/.reqs/.gpt.md":map("Anchor")}).errors.some(e=>e.message.includes("paired")));
+  const links={...a,"A/.reqs/.git.md":brief("\n## Rules\n\n### stable-item\n\n**Open:** something\n[clause](#stable-item)\n[map](.gpt.md)\n[bad](#missing)\n")};
+  r=check(links);assert("link paths and fragments, gap discovery",r.counts.localLinks===3&&r.errors.some(e=>e.message.includes("Missing heading"))&&r.gaps.some(g=>g.kind==="Open mention")&&r.gaps.some(g=>g.kind==="Undefined"));
+  assert("generated incoming edge",check({...a,...b}).incoming.some(x=>x.definition==="Anchor"&&x.member==="DirectContents"&&x.count===1));
+  assert("multiple definitions in one fence",check(pair("A","Alpha\n    Field\nBeta : Alpha\n    Operation()")).counts.definitions===2);
+  assert("brace declaration",check(pair("A","Alpha {\n    Field\n}\nBeta : Alpha {\n    Run()\n        #Alpha.Field\n}")).errors.length===0);
+  return passed;
+}
+for (const name of runFixtures(checkSpecification)) console.log('PASS '+name);
