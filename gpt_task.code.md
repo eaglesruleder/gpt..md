@@ -43,7 +43,9 @@ implementation against a Ready Task; it can precede platform initialisation.
 - Retarget affected references when definitions move or change. Under v0.2/v0.3,
   reconcile incoming `?` dependencies across the composition when a class is
   established, including unchanged callers. Keep ordinary pseudocode loose;
-  do not invent methods to satisfy links. Run the shared structural checker (`tools/spec-check.mjs`) for supported layouts
+  do not invent methods to satisfy links. Preserve unique meaning when compacting
+  artifacts, and compare reference destinations against the previous reviewed
+  revision (including unchanged callers). Run the shared structural checker (`tools/spec-check.mjs`) for supported layouts
   and project-specific lint/CI where available; record
   the reviewed revision and actual results. If unavailable, mark checks pending.
 - Return changed artifacts, material gaps and actual checks to Plan and specification

@@ -3,13 +3,16 @@
 Review prospective software architecture, not executable conformance. Work
 against a named candidate and the intended scope/maturity. Use the declared
 Pseudoscript revision and project artifact contract. No source metrics, platform
-files, delivery mechanics or legacy templates are required for design-only scope.
+files or legacy templates are required for design-only scope. Load applicable
+delivery gates only when the review includes a Task, Epic or Milestone.
 For mixed/source-backed work use `gpt_task.qa.md` for the source evidence passes.
 
 ## Evidence passes
 
 1. **Discover:** record revision, scope, declared roots, artifact paths, scoping
-   authority and applicable acceptance gate. Stage submitted proof and maps;
+   authority and identity of the applicable acceptance gate. Withhold its detailed
+   expectations, submitted proof, approved comparison baseline and maps until
+   the relevant later pass;
    do not mistake document presence for coverage.
 2. **Interpret:** derive and record the intended model from Targets alone,
    before opening technical maps or the author's rationale. Reconcile the
@@ -28,7 +31,13 @@ For mixed/source-backed work use `gpt_task.qa.md` for the source evidence passes
    - Does each material operation have a caller or named driver?
    - Do multi-step effects remain coherent when interrupted or reconstructed?
    - Is each applicable brief rule represented in the composition?
-5. **Verify:** reveal submitted evidence and the applicable approval baseline.
+5. **Verify:** reveal the gate expectations, submitted evidence and applicable
+   approved baseline. Resolve the binding clauses at that exact revision. If
+   they differ from those interpreted in pass 2, independently derive the
+   intended model from that baseline before assessing compatibility or
+   conformance; use a fresh context where earlier exposure would contaminate it.
+   Draft coverage is not approved conformance. Apply the scope-specific gates
+   below, including preserved obligations.
    Check navigation and document contracts under declared revisions; run the
    shared pilot checker and project-specific checks where applicable. A missing
    explicit incoming reference is a lead for semantic review, not proof of
@@ -39,6 +48,18 @@ For mixed/source-backed work use `gpt_task.qa.md` for the source evidence passes
    evidence, consequence and resolution route, unresolved blockers and actual
    check results. Report unavailable proof as pending, not passed. Do not invent
    Actual maps, numerical source ratings or runtime evidence.
+
+## Scope-specific acceptance
+
+Artifact maturity selects the evidence procedure; delivery scope independently
+selects the acceptance obligations. Domain-only prospective review needs no
+delivery machinery. For a specification Task, Epic or Milestone, load the
+Scope-specific gates section of `gpt_task.qa.md` and relevant delivery contract
+sections; verify preserved behaviour, integrated acceptance, task dispositions,
+revision-bound proof and human gates as applicable. Do not waive those obligations
+because the candidate is design-only, or invent runtime evidence where no source
+is required. A mixed review retains both independent intended and cold Actual
+evidence passes.
 
 ## Independence and reconciliation
 
@@ -53,8 +74,21 @@ Human approval remains required for binding design and amendments.
 Prefer holistic review after the largest coherent breadth pass practical in
 context; local review is useful when uncertainty blocks composition. Following
 CR and integrated reconciliation, review the changed head, changed clauses and
-all affected seams. Reuse unaffected evidence only when its scope/revision
+all affected seams. Compare generated resolved-reference destinations against
+ the prior reviewed revision, including unchanged callers; surface retargets,
+ added/removed relationships and unresolved comparisons for semantic review.
+ Reuse unaffected evidence only when its scope/revision
 remains valid; widen to holistic review if changes invalidate it.
+
+## Information preservation
+
+For artifact compaction or notation migration, independently compare the previous
+and candidate content for all behavioural obligations, architectural invariants,
+state ownership/derivation, normal and interrupted lifecycles, relationships,
+open decisions and investigations. Reconcile unique information into its canonical
+home before deleting any section. Check reference destinations as well as counts.
+Exact wording, section headings and duplicate descriptions need not survive;
+meaning must. A passing structural checker is not semantic migration evidence.
 
 ## Review output
 

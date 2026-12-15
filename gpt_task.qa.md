@@ -50,7 +50,7 @@ The source-review objectives and ratings below apply only to implementation revi
 4. Reveal the persisted Actual and planned technical maps where applicable. Reconcile
    Actual against the cold source observations. Compare planned Pseudoscript against
    the independently derived behavioural model. Apply the specification QA scoping
-   transfer check where relevant. Where both Target and Actual exist,
+   transfer and information-preservation checks where relevant. Where both Target and Actual exist,
    record differences; reserve approved conformance judgement for pass 6. Draft
    requirements are reviewed for design coherence, not treated as approved
    implementation obligations.
@@ -88,6 +88,9 @@ Route composition or code defects to Code, brief or dispatch defects to Lead,
 target conflicts or amendments to Plan and the human, and actualisation drift to QA.
 Record revisions, findings, proof and verdict in the task or PR. Material edits and
 a changed head or base require reassessment of affected evidence before landing.
+Compare resolved explicit reference destinations across revisions when maps or
+the indexed view change, including unchanged callers. Review retargets and other
+relationship deltas; a clean structural result does not establish preserved meaning.
 
 ### Scope-specific gates
 

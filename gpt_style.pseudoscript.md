@@ -236,11 +236,18 @@ revision until deliberately migrated. For v0.2, collect technical paths into
 document imports, replace established inline symbol links with `#Class.Method`,
 and migrate prose-clause relations to ordinary Markdown links. Use `?` only for
 genuinely absent classes; do not mechanically convert every open operation.
-Recheck the whole composition after migration.
+Recheck the whole composition after migration, including resolved destinations.
+Compare the prior and candidate generated reference graphs: a new duplicate
+name or changed import can silently redirect an otherwise valid v0.3 reference.
+Surface destination changes, additions and removals for semantic review across
+all indexed maps, including unchanged callers. Intentional moves or renames
+remain permissible when reconciled; matching counts alone are not evidence of
+preserved relationships.
 
 v0.3 is an opt-in navigation pilot, independent of the compact artifact profile.
 Migrate deliberately: select v0.3, check the full view, remove unnecessary imports,
-recheck both planned and actualised views separately. Retain v0.2 for projects
+recheck both planned and actualised views separately, including their applicable
+reference destinations and semantic obligations. Retain v0.2 for projects
 that rely on explicit scope. Use the shared pilot checker in `tools/spec-check.mjs`
 (see `tools/README.md`); it does not parse arbitrary pseudocode or prove semantics.
 Pilot on larger and mixed actualised architectures before universal adoption.

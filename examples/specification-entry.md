@@ -23,9 +23,11 @@ It is not an additional mandatory file. Pin the framework checkout and declare:
   design records, Authority and discovery; adopted brief/map contracts and
   gpt_style.pseudoscript.md.
 - QA / Specification: gpt_task.qa.spec.md; gpt_style.pseudoscript.md;
-  relevant adopted artifact contract sections only when needed. Stage Targets,
-  untransferred scoping, maps and proof as directed. Do not load source metrics,
-  platform or Git delivery guidance for design-only scope.
+  relevant adopted artifact contract sections for checks; authority/scoping and
+  scope-specific delivery gates when applicable. Stage Targets,
+  untransferred scoping, maps and proof as directed. Do not load source metrics, platform or unrelated Git delivery guidance for
+  design-only scope. For a specification Task/Epic/Milestone load applicable
+  scope-specific gates and delivery contract sections.
 - Code / Implementation, QA / Implementation and Lead: use the applicable
   existing task, source, delivery and platform guidance in the workflow table.
 

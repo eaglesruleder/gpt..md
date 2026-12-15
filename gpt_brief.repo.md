@@ -76,7 +76,8 @@ For lint, require the title `# Doc — <Name>`, a blank line, then the bold fiel
 `Scope`, `Domain`, `Status` in order and H2 `Summary` and `Implementation`.
 The path determines the variant. The classic profile retains the structure below.
 For planned maps under the opt-in compact profile, Summary requires Goal; State
-is optional if not evident from definitions. Lifecycle and Rules are not required
+may be omitted only when its meaningful information is evident from definitions
+or linked canonical clauses. Lifecycle and Rules are not required
 and should not duplicate behavioural clauses or the map. Actualised maps retain
 their existing contract, including declared one-file layouts.
 
@@ -101,8 +102,13 @@ adoption. Keep trivial domains compact.
 
 Classic template below; compact planned maps omit Lifecycle and Rules by default,
 and State when definitions suffice. Group definitions naturally, including multiple
-under one heading or in one fence. Generate incoming references; do not maintain
-caller lists. Record only information not already clear in the map or owning clause.
+under one heading or in one fence. Generate incoming marked references rather
+than duplicate them manually. Retain meaningful caller, callback, scheduler,
+input and dynamic-dispatch relationships not recoverable from the index. Before
+removing any summary, reconcile unique constraints, ownership, state and normal
+or interrupted lifecycle information into the canonical Target or technical map.
+Remove duplicate representation, not unique information. Retain explanatory prose
+when it communicates otherwise missing meaning.
 
 ```md
 # Doc — <Feature Name>

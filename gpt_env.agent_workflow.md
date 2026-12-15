@@ -39,14 +39,18 @@ guidance; named sections of a mixed document suffice. Change activities explicit
 | Activity | Required guidance (plus entry and scoped evidence) |
 |---|---|
 | Plan / Scoping | `gpt_task.plan.md`; adopted Target contract when consolidating intent |
-| Code / Technical Composition | Technical Composition in `gpt_task.code.md`, Technical composition and Authority and discovery here, adopted artifact sections of `gpt_brief.feature.md` and `gpt_brief.repo.md`, declared notation in `gpt_style.pseudoscript.md` |
-| QA / Specification | `gpt_task.qa.spec.md`, declared notation; adopted artifact/opening sections only as needed for contract checks |
+| Code / Technical Composition | Technical Composition in `gpt_task.code.md`, Technical composition, Scoping consolidation and design records, and Authority and discovery here, adopted artifact sections of `gpt_brief.feature.md` and `gpt_brief.repo.md`, declared notation in `gpt_style.pseudoscript.md` |
+| QA / Specification | `gpt_task.qa.spec.md`, declared notation; adopted artifact/opening sections for applicable contract checks; authority/scoping sections and scope-specific delivery gates when applicable |
 | Code / Implementation | `gpt_task.code.md`, relevant task and artifact contracts, source style, applicable platform and delivery guidance |
 | QA / Implementation or mixed | `gpt_task.qa.md`, relevant artifact contracts, source metrics, source style and applicable platform/delivery guidance; use specification procedure for planned portions |
 | Lead / Delivery | `gpt_task.lead.md`, delivery sections here, `gpt_brief.task.md`, `gpt_env.git.md`, applicable project gates |
 
 Design-only review does not require source metrics, platform files, executable
-pseudocode conventions, Git landing procedures or legacy artifacts. The entry
+pseudocode conventions, Git landing procedures or legacy artifacts unless required by the specific scope. Activity routing
+never waives applicable authority, amendment, discovery, or delivery acceptance
+obligations. For design-only delivery scope load the Scope-specific gates section
+of `gpt_task.qa.md` and the applicable delivery contract sections, not source metrics.
+The entry
 records framework revision, activity routing, artifact layout/profile, notation,
 indexed roots, scoping authority and checker command. Existing projects retain
 their pinned routing, layout and notation until explicit adoption. See
@@ -74,7 +78,9 @@ maps breadth-first across the largest coherent agreed scope practical in context
 Prefer a complete landscape before repeated local QA or deep reconciliation;
 review locally when material uncertainty blocks further composition. Follow breadth
 with holistic specification QA, human CR, integrated reconciliation and focused
-delta QA. Code/QA derive actualised maps from source. Use the maps as a compact, navigable system view;
+delta QA. Code/QA derive actualised maps from source. Compact artifacts remove
+only redundant representation; reconcile and independently review unique meaning
+before migration. Compare resolved destinations as well as structural counts. Use the maps as a compact, navigable system view;
 load the applicable authority and follow relationships across scope as needed.
 Do not infer runtime conformance or completeness from that view alone.
 
@@ -104,7 +110,9 @@ applicable scoping material and the human explicitly transfers authority.
 Record scope, scoping revision/paths, Target revision, approved exclusions and
 remaining decisions in the design record or PR. Specification QA checks this
 hop before transfer; missing or weakened rules are findings. After transfer
-the Target is canonical; freeze superseded scoping as historical evidence.
+the Target is canonical for the explicitly transferred scope only; freeze
+superseded scoping as historical evidence. Preserve untransferred intent and
+material decisions, including open ones, until explicitly reconciled or excluded.
 New exploration may inform an amendment, not a second live authority.
 Approval and amendment protections remain unchanged.
 

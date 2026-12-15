@@ -58,8 +58,13 @@ inline code. Use the common document lifecycle in `gpt_env.agent_workflow.md`.
 An Active Actual describes what exists; implementation coverage and validation
 are separate revision-bound evidence, not document statuses.
 The classic profile requires `What it is`, `Core Loop`, `Driving Values` and
-`Responsibilities`. In the opt-in compact profile require `What it is` and use the
-others only when they carry information. Include a central gate, output resolution
+`Responsibilities`. The opt-in compact profile applies to planned Targets only; Actual retains
+its classic adopted contract. In compact Targets require `What it is` and use
+other headings when they carry information. Preserve every meaningful behaviour,
+core flow, driving value, responsibility and acceptance obligation in the
+owning clause or an explicit reference to its canonical home. Reconcile unique
+information before removing a section; optional headings do not make their
+substantive obligations optional. Include a central gate, output resolution
 or user loop where useful; do not manufacture sections to satisfy a template. A responsibility can belong to a domain, component, role
 or deliberately settled class.
 

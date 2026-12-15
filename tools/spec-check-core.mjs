@@ -2,7 +2,7 @@
 export function checkSpecification(files, options={}) {
   const version=options.version??"0.2",profile=options.profile??"classic",view=options.view??"planned",roots=options.roots??["."],linkScope=options.linkScope??"all";
   if(!["0.2","0.3"].includes(version)||!["classic","compact"].includes(profile)||!["planned","actual"].includes(view)||!["all","scoped"].includes(linkScope)) throw Error("Unsupported checker configuration");
-  const errors=[],warnings=[],gaps=[],references=[],definitions=[],imports=[],edges=[];
+  const errors=[],warnings=[],gaps=[],references=[],definitions=[],imports=[],edges=[],markdownEdges=[];
   const tracked=new Set(options.trackedPaths??Object.keys(files));
   const issue=(path,line,message)=>errors.push({path,line,message});
   const warn=(path,line,message)=>warnings.push({path,line,message});
@@ -59,7 +59,7 @@ export function checkSpecification(files, options={}) {
     if(!allowed.includes(values.Status))issue(p,names.length+2,"Invalid Status for "+view);
     if(!isMap&&values.Authority!==(view==="planned"?"Target":"Actual"))issue(p,5,"Authority disagrees with path/view");
     const hs=new Set(a.heads.filter(h=>h.level===2).map(h=>h.title));
-    const needed=isMap?["Summary","Implementation"]:profile==="compact"?["What it is"]:["What it is","Core Loop","Driving Values","Responsibilities"];
+    const needed=isMap?["Summary","Implementation"]:profile==="compact"&&view==="planned"?["What it is"]:["What it is","Core Loop","Driving Values","Responsibilities"];
     for(const h of needed)if(!hs.has(h))issue(p,1,"Missing H2 "+h);
     if(isMap){
       const sum=a.prose.filter(x=>x.section==="Summary").map(x=>x.line);
@@ -175,6 +175,7 @@ export function checkSpecification(files, options={}) {
         const target=path?(path.startsWith("/")?normalize(path):relative(p,path)):p;
         const exists=target!==null&&(tracked.has(target)||[...tracked].some(x=>x.startsWith(target.replace(/\/$/,"")+"/")));
         if(!exists){issue(p,n,"Missing local link "+dest);continue}
+        markdownEdges.push({from:{path:p,line:n,label:m[0].slice(0,m[0].indexOf("](")+1)},to:{path:target,fragment:fragment??null}});
         if(fragment&&md.has(target)){
           const h=slugMaps.get(target).get(fragment);
           if(!h)issue(p,n,"Missing heading fragment "+dest);
@@ -187,5 +188,38 @@ export function checkSpecification(files, options={}) {
     }
   }
   const incoming=definitions.flatMap(d=>[{path:d.path,line:d.line,definition:d.name,member:null,count:edges.filter(e=>e.to.path===d.path&&e.to.definition===d.name&&e.to.member===null).length},...d.members.map(m=>({path:d.path,line:m.line,definition:d.name,member:m.name,count:edges.filter(e=>e.to.path===d.path&&e.to.definition===d.name&&e.to.member===m.name).length}))]);
-  return {version,profile,view,roots,counts:{maps:maps.length,briefs:briefs.length,definitions:definitions.length,imports:imports.length,established:references.filter(r=>r.kind==="#").length,dependencies:references.filter(r=>r.kind==="?").length,localLinks,externalLinks,errors:errors.length,warnings:warnings.length,gaps:gaps.length},errors,warnings,gaps,definitions,imports,references,edges,incoming};
+  return {version,profile,view,roots,counts:{maps:maps.length,briefs:briefs.length,definitions:definitions.length,imports:imports.length,established:references.filter(r=>r.kind==="#").length,dependencies:references.filter(r=>r.kind==="?").length,localLinks,externalLinks,errors:errors.length,warnings:warnings.length,gaps:gaps.length},errors,warnings,gaps,definitions,imports,references,edges,markdownEdges,incoming};
+}
+
+export function compareReferences(previous,current) {
+  // Compare stable source and destination identities, not line positions.
+  // Counts preserve multiplicity. Resolved # symbol is the same as its target
+  // definition/member name; changing a path can therefore retarget a stable use.
+  if(previous.view!==current.view)throw Error("Compare matching planned or actual views separately");
+  function group(edges,kind){
+    const groups=new Map();
+    for(const e of edges){
+      const source=kind==="symbol"?{path:e.from.path,definition:e.from.definition??null,symbol:e.to.definition+(e.to.member?"."+e.to.member:"")}:{path:e.from.path,label:e.from.label};
+      const target=kind==="symbol"?{path:e.to.path,definition:e.to.definition,member:e.to.member??null}:{path:e.to.path,fragment:e.to.fragment??null};
+      const key=JSON.stringify(source),dest=JSON.stringify(target);
+      if(!groups.has(key))groups.set(key,{source,destinations:new Map()});
+      const ds=groups.get(key).destinations;
+      if(!ds.has(dest))ds.set(dest,{...target,count:0,lines:[]});
+      const item=ds.get(dest);item.count++;item.lines.push(e.from.line);
+    }
+    return groups;
+  }
+  function diff(kind,oldEdges,newEdges){
+    const old=group(oldEdges,kind),now=group(newEdges,kind),changes=[];
+    for(const key of [...new Set([...old.keys(),...now.keys()])].sort()){
+      const a=old.get(key),b=now.get(key);
+      const before=[...(a?.destinations.values()??[])],after=[...(b?.destinations.values()??[])];
+      const signature=xs=>JSON.stringify(xs.map(({lines,...x})=>x).sort((x,y)=>JSON.stringify(x).localeCompare(JSON.stringify(y))));
+      if(signature(before)===signature(after))continue;
+      const destinationChanged=!!a&&!!b&&(before.some(x=>!b.destinations.has(JSON.stringify(Object.fromEntries(Object.entries(x).filter(([k])=>k!=="count"&&k!=="lines")))))||after.some(x=>!a.destinations.has(JSON.stringify(Object.fromEntries(Object.entries(x).filter(([k])=>k!=="count"&&k!=="lines"))))));
+      changes.push({kind,source:(b??a).source,change:!a?"added":!b?"removed":destinationChanged?"destination-changed":"count-changed",before,after});
+    }
+    return changes;
+  }
+  return {complete:previous.errors.length===0&&current.errors.length===0,previousErrors:previous.errors.length,currentErrors:current.errors.length,changes:[...diff("symbol",previous.edges,current.edges),...diff("markdown",previous.markdownEdges??[],current.markdownEdges??[])]};
 }

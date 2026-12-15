@@ -1,4 +1,4 @@
-import { checkSpecification } from './spec-check-core.mjs';
+import { checkSpecification, compareReferences } from './spec-check-core.mjs';
 function runFixtures(check){
   const map=(body,compact=false)=>"# Doc — Test\n\n**Scope:** Domain\n**Domain:** Test\n**Status:** `Draft`\n\n## Summary\n\n**Goal:** Test\n"+(compact?"":"**Lifecycle:** test\n**Rules:** test\n**State:** test\n")+"\n## Implementation\n\n```pseudoscript\n"+body+"\n```\n";
   const brief=(body="",compact=false)=>"# Brief — Test\n\n**Scope:** Domain\n**Domain:** Test\n**Authority:** Target\n**Status:** `Draft`\n\n## What it is\n\nTest\n"+(compact?"":"\n## Core Loop\n\nTest\n## Driving Values\n\nTest\n## Responsibilities\n\nTest\n")+body;
@@ -27,6 +27,23 @@ function runFixtures(check){
   assert("generated incoming edge",check({...a,...b}).incoming.some(x=>x.definition==="Anchor"&&x.member==="DirectContents"&&x.count===1));
   assert("multiple definitions in one fence",check(pair("A","Alpha\n    Field\nBeta : Alpha\n    Operation()")).counts.definitions===2);
   assert("brace declaration",check(pair("A","Alpha {\n    Field\n}\nBeta : Alpha {\n    Run()\n        #Alpha.Field\n}")).errors.length===0);
+  const refBase={...a,...pair("B","@../../C/.reqs/.gpt.md\nCaller\n    Run()\n        #Anchor.DirectContents"),...pair("C","Other")};
+  const refNext={...refBase,...pair("C","Anchor\n    DirectContents")};
+  const prior=check(refBase,{version:"0.3"}),next=check(refNext,{version:"0.3"});
+  r=compareReferences(prior,next);
+  assert("silent retarget surfaced despite two clean indexes",prior.errors.length===0&&next.errors.length===0&&r.complete&&r.changes.some(x=>x.change==="destination-changed"&&x.before[0].path==="A/.reqs/.gpt.md"&&x.after[0].path==="C/.reqs/.gpt.md"));
+  const moved={...refBase,"B/.reqs/.gpt.md":refBase["B/.reqs/.gpt.md"].replace("    Run()","\n    Run()")};
+  assert("line-only moves do not retarget",compareReferences(prior,check(moved,{version:"0.3"})).changes.length===0);
+  const fewer={...refBase,"B/.reqs/.gpt.md":refBase["B/.reqs/.gpt.md"].replace("        #Anchor.DirectContents","        ordinaryCall()")};
+  assert("removed relationship surfaced",compareReferences(prior,check(fewer,{version:"0.3"})).changes.some(x=>x.change==="removed"));
+  const repeated={...refBase,"B/.reqs/.gpt.md":refBase["B/.reqs/.gpt.md"].replace("        #Anchor.DirectContents","        #Anchor.DirectContents\n        #Anchor.DirectContents")};
+  assert("reference multiplicity changes surfaced",compareReferences(prior,check(repeated,{version:"0.3"})).changes.some(x=>x.change==="count-changed"));
+  const oldLink={...a,...other,"A/.reqs/.git.md":brief("\n[storage](.gpt.md)\n")};
+  const newLink={...oldLink,"A/.reqs/.git.md":brief("\n[storage](../../C/.reqs/.gpt.md)\n")};
+  assert("changed local link destination surfaced",compareReferences(check(oldLink),check(newLink)).changes.some(x=>x.kind==="markdown"&&x.change==="destination-changed"));
+  assert("incomplete baseline not treated as proven",!compareReferences(check({...a,...noImport}),next).complete);
+  const actual={"A/.gpt.md":map("Anchor",true),"A/.git.md":brief("",true).replace("**Authority:** Target","**Authority:** Actual")};
+  assert("compact does not weaken Actual contract",check(actual,{view:"actual",profile:"compact"}).errors.some(e=>e.message==="Missing H2 Core Loop"));
   return passed;
 }
 for (const name of runFixtures(checkSpecification)) console.log('PASS '+name);

@@ -18,8 +18,8 @@ local draft checking, not immutable revision evidence. Choose planned or actual
 separately; the checker supports only paired bare .reqs/.gpt.md + .reqs/.git.md
 or adjacent actual .gpt.md + .git.md. Other layouts, including one-file Rust
 actualisation, still require project-specific checking. Classic retains existing
-adopted sections; compact relaxes planned summary and brief sections. No automatic
-migration or rewriting. Use --links scoped to limit link checks to selected pairs;
+adopted sections; compact relaxes planned summary and brief sections. Compact applies to planned maps and Targets only; Actual retains the classic
+contract. No automatic migration or rewriting. Use --links scoped to limit link checks to selected pairs;
 the default checks local inline Markdown links in tracked Markdown across the
 repository. Exit 0 = supported checks pass, 1 = structural errors, 2 = bad input
 or unavailable evidence.
@@ -28,7 +28,7 @@ or unavailable evidence.
 counts, errors, warnings and a discoverable list of Undefined comments,
 absent-class dependencies and Open/Investigate mentions. Generate views on demand.
 An operation with zero incoming marked references may have an external driver or
-an ordinary unmarked caller. Gap mentions are leads for review, not a canonical
+an ordinary unmarked caller; preserve such meaningful relationships in the map. Gap mentions are leads for review, not a canonical
 gap ledger, blocker decision, or semantic classifier.
 
 Navigation checks recognise simple class-like declarations at fence top level
@@ -49,9 +49,32 @@ trusted approval, task accounting, historical Origin, CI or runtime correctness.
 Report those checks as pending unless actually established. Project governance
 must still protect checker configuration and evaluate landing surfaces.
 
+## Revision comparison
+
+Use `--compare <prior-reviewed-revision>` with the normal candidate invocation
+to compare resolved explicit relationships and local inline Markdown links.
+For a notation or profile migration, supply `--base-version 0.2` and/or
+`--base-profile classic` if they differ from the candidate. Example:
+
+```sh
+node <framework>/tools/spec-check.mjs --repo . --root Game --view planned --version 0.3 --profile compact --worktree --compare de7b991 --base-version 0.2 --base-profile classic --json
+```
+
+The comparison groups explicit uses by source path, owning definition and symbol,
+and Markdown links by source path and label. It compares destination identities
+and multiplicity rather than line offsets. It surfaces added, removed, changed
+destinations and counts, including unchanged callers redirected by a new
+definition/import. Treat these as review leads, not automatically defects.
+Renames/moves can appear as added/removed uses. A source move, changed owner or
+label cannot always be matched as the same use; human review still compares
+meaning, unmarked calls and obligations. A comparison with structural errors in
+either view is incomplete and returns exit 1. Legitimate relationship changes
+are not structural errors. Record their disposition in QA. The comparison
+cannot establish that prose compaction preserved unique information.
+
 ## Pilot evidence
 
-The shipped checker core passed 16 synthetic positive/negative fixtures. It was
+The initial checker core passed 16 synthetic positive/negative fixtures. It was
 then executed against the complete historical Hoard Markdown trees reconstructed
 from revision-pinned comparison patches (all added-line counts checked) and
 directly retrieved remaining documents. Both v0.2 and v0.3 with the classic
