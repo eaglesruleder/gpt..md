@@ -57,9 +57,10 @@ Use `# Brief — <Name>` followed by a blank line and these bold-field lines in 
 inline code. Use the common document lifecycle in `gpt_env.agent_workflow.md`.
 An Active Actual describes what exists; implementation coverage and validation
 are separate revision-bound evidence, not document statuses.
-The required shared headings are `What it is`, `Core Loop`, `Driving Values` and
-`Responsibilities`. Include a central gate, output resolution or user loop where
-it carries information. A responsibility can belong to a domain, component, role
+The classic profile requires `What it is`, `Core Loop`, `Driving Values` and
+`Responsibilities`. In the opt-in compact profile require `What it is` and use the
+others only when they carry information. Include a central gate, output resolution
+or user loop where useful; do not manufacture sections to satisfy a template. A responsibility can belong to a domain, component, role
 or deliberately settled class.
 
 Target briefs may add `Rules & Invariants`, `Relationships`, `Acceptance` and
@@ -67,7 +68,10 @@ Target briefs may add `Rules & Invariants`, `Relationships`, `Acceptance` and
 acceptance observable and name its evidence method (test, inspection, empirical
 check or human gate). Mark material decisions **Confirmed**, **Delegated**,
 **Investigate** or **Open**. Investigate names the question, proof criterion and
-decision owner. Open names the owner and blocks only dependent work. Unspecified
+decision owner. Open names the owner and blocks only dependent work. Keep a decision once in its
+owning artifact, link rather than restate it, and prefer one sentence per source
+line in substantive clauses. A Confirmed decision is not document approval.
+Unspecified
 private implementation choices are ordinarily delegated.
 
 Use a unique H3 heading whose entire text is a lowercase ASCII kebab-case slug
@@ -77,6 +81,10 @@ Use a unique H3 heading whose entire text is a lowercase ASCII kebab-case slug
 to the containing file against the reviewed Git tree. Keep slugs stable when prose
 changes. Retarget live references when moving a clause and preserve historical ones
 at their recorded revisions. No global clause IDs.
+
+Before scoping authority transfer, reconcile the Target to its source material
+with Plan and specification QA. After human transfer, maintain the Target rather
+than rewriting the superseded scoping record. See `gpt_env.agent_workflow.md`.
 
 ## Scope Field
 

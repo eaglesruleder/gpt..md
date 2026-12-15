@@ -121,9 +121,12 @@ Expected behaviour:
 In adopting projects, use the Target variant in `gpt_brief.feature.md` for standing
 design. Start with domain ownership, normal and interrupted lifecycles, producers
 and consumers, and who commits shared state transitions. Promote agreed clauses
-selectively into the owning `.reqs/`. Keep draft clauses visibly Draft. Capture
+selectively into the owning `.reqs/`. Reconcile against the source scoping material
+before human authority transfer; record scope, revisions, exclusions and open
+questions. After transfer freeze superseded scoping and amend the Target instead. Keep draft clauses visibly Draft. Capture
 Confirmed, Delegated, Investigate and Open decisions with the appropriate owner.
-Use a bounded research brief when evidence must settle a choice.
+Keep each gap at its owning artifact; use a bounded research brief when work is
+ready to dispatch, not as another ledger of the same uncertainty.
 
 When Technical Composition is adopted, Plan develops the intended responsibilities,
 boundaries, flows and decisions with the human. Hand Code the agreed source material,

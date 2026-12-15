@@ -1,0 +1,74 @@
+# Specification QA
+
+Review prospective software architecture, not executable conformance. Work
+against a named candidate and the intended scope/maturity. Use the declared
+Pseudoscript revision and project artifact contract. No source metrics, platform
+files, delivery mechanics or legacy templates are required for design-only scope.
+For mixed/source-backed work use `gpt_task.qa.md` for the source evidence passes.
+
+## Evidence passes
+
+1. **Discover:** record revision, scope, declared roots, artifact paths, scoping
+   authority and applicable acceptance gate. Stage submitted proof and maps;
+   do not mistake document presence for coverage.
+2. **Interpret:** derive and record the intended model from Targets alone,
+   before opening technical maps or the author's rationale. Reconcile the
+   applicable original scoping material before authority transfer: identify
+   omitted, weakened or conflicting intent. After human transfer the Target is
+   canonical; historical scoping is evidence, not a competing requirement.
+3. **Compare:** reveal planned maps. Assess each applicable obligation as Met,
+   Partial, Missing, Contradicted, Unproven or Out of scope. Maintain evidence
+   traceability, without requiring a full obligation table in the human report.
+4. **Compose:** trace across owners and consumers, normal and interrupted
+   transitions, restoration, and observable acceptance. Assess state ownership,
+   single source of truth, hidden policy, coupling and whether abstractions earn
+   their existence. Challenge duplication and unnecessary structure; do not
+   demand formal syntax, exact private APIs or speculative execution mechanisms.
+   In particular ask:
+   - Does each material operation have a caller or named driver?
+   - Do multi-step effects remain coherent when interrupted or reconstructed?
+   - Is each applicable brief rule represented in the composition?
+5. **Verify:** reveal submitted evidence and the applicable approval baseline.
+   Check navigation and document contracts under declared revisions; run the
+   shared pilot checker and project-specific checks where applicable. A missing
+   explicit incoming reference is a lead for semantic review, not proof of
+   unreachability. Distinguish structural errors, semantic defects, Open
+   decisions, Investigate candidates and delegated implementation details.
+   A genuine gap may pass linking and still block dependent Ready work.
+6. **Report:** give a scope-calibrated verdict, material findings with exact
+   evidence, consequence and resolution route, unresolved blockers and actual
+   check results. Report unavailable proof as pending, not passed. Do not invent
+   Actual maps, numerical source ratings or runtime evidence.
+
+## Independence and reconciliation
+
+Keep the requirements-only interpretation independent of map authorship; use
+fresh contexts if previous exposure would contaminate it. Record qualifications
+rather than claiming isolation that did not occur. Route Target omissions or
+conflicts to Plan and human CR, composition defects to Code, and dispatch defects
+to Lead. QA may propose fixes and draft handoffs; label any QA-originated design
+choice. Verifying its application is not independent validation of that choice.
+Human approval remains required for binding design and amendments.
+
+Prefer holistic review after the largest coherent breadth pass practical in
+context; local review is useful when uncertainty blocks composition. Following
+CR and integrated reconciliation, review the changed head, changed clauses and
+all affected seams. Reuse unaffected evidence only when its scope/revision
+remains valid; widen to holistic review if changes invalidate it.
+
+## Review output
+
+Lead with Safe / Mostly safe with risks / Not safe for the stated gate and a
+short rationale. A Draft can continue evolving with blockers; do not confuse
+breadth coverage with approval readiness. Report findings once, grouped by root
+cause, with severity, location/revision, expected versus composed behaviour,
+impact and route. Give a short account of what holds, acknowledged gaps and
+structural proof. Use qualitative architecture judgement, not source metrics.
+Keep the analysis thorough but the human-facing report exception-led; include
+an exhaustive obligation ledger only when a gate or the human requires it.
+
+Keep a durable record in the existing PR or declared review surface: candidate,
+findings, dispositions/decisions, reconciliation SHAs, revised verdict and
+pending proof. Open product questions belong to the owning Target; technical
+gaps to the map; dispatchable work to a Task Brief. Do not maintain duplicates.
+Do not approve or amend requirements during independent QA.

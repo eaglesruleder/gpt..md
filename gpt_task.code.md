@@ -33,19 +33,22 @@ Translate Plan's design handoff into standing repository artifacts, using
 `gpt_env.agent_workflow.md`. This is a design-workstream operation, not ordinary
 implementation against a Ready Task; it can precede platform initialisation.
 
-- Establish the intended folder hierarchy and compose the planned behavioural and
-  technical maps breadth-first across the agreed scope.
+- Establish the intended folder hierarchy and compose planned pairs across the
+  largest coherent agreed scope practical in context. Prefer end-to-end breadth
+  before extensive local remediation. Revisit existing maps as consumers emerge;
+  do not require QA at each domain boundary.
 - Express ownership, meaningful state, operations, cross-domain relationships and
   normal/interrupted lifecycles. Preserve agreed intent; identify gaps, experiments
   and conflicting decisions instead of inventing executable details.
-- Retarget affected references when definitions move or change. Under v0.2,
+- Retarget affected references when definitions move or change. Under v0.2/v0.3,
   reconcile incoming `?` dependencies across the composition when a class is
   established, including unchanged callers. Keep ordinary pseudocode loose;
-  do not invent methods to satisfy links. Run available document lint and
-  structural linking locally or through the project's CI; record
+  do not invent methods to satisfy links. Run the shared structural checker (`tools/spec-check.mjs`) for supported layouts
+  and project-specific lint/CI where available; record
   the reviewed revision and actual results. If unavailable, mark checks pending.
-- Return the changed artifacts, scope, material design questions and evidence to
-  Plan and specification QA. Do not claim runtime proof, create fictitious Actual
+- Return changed artifacts, material gaps and actual checks to Plan and specification
+  QA (`gpt_task.qa.spec.md`). Keep unresolved decisions canonical, not in mirrored
+  ledgers. After holistic CR, reconcile integrated outcomes and request delta QA. Do not claim runtime proof, create fictitious Actual
   maps or bypass approval of requirements. Changes to an approved baseline use the
   existing amendment flow, even if the linker passes.
 

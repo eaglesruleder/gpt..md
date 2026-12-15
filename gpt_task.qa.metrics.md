@@ -2,6 +2,10 @@
 
 ## Purpose
 
+
+Source-backed QA only; prospective specification reviews use `gpt_task.qa.spec.md`
+and qualitative findings rather than numerical source ratings.
+
 Use this rubric to reassess a code domain after implementation or refactoring.
 
 The score is a compact summary only. The evidence and resulting action list matter more than the number.

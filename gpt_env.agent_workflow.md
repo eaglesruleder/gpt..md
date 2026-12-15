@@ -25,10 +25,32 @@ document lifecycle below instead of the legacy combined status line; preserve
 implementation coverage and validation as separate evidence.
 
 **Specification** uses Domain → Feature → Subsystem. **Delivery** uses
-Milestone → Epic → Task. **Validation** uses the common evidence-driven QA procedure in `gpt_task.qa.md`
+Milestone → Epic → Task. **Validation** uses `gpt_task.qa.spec.md` for design-only scope and the
+common evidence-driven `gpt_task.qa.md` procedure for source-backed or mixed scope
 at specification/domain, Task, Epic and Milestone scopes, with human CR and product
 gates as applicable. Owners and delivery slices may
 cross-cut one another. The parent delivery brief owns child order.
+
+### Activity-specific loading (adopted projects)
+
+The project entry names an activity, not merely a role. Load only applicable
+guidance; named sections of a mixed document suffice. Change activities explicitly.
+
+| Activity | Required guidance (plus entry and scoped evidence) |
+|---|---|
+| Plan / Scoping | `gpt_task.plan.md`; adopted Target contract when consolidating intent |
+| Code / Technical Composition | Technical Composition in `gpt_task.code.md`, Technical composition and Authority and discovery here, adopted artifact sections of `gpt_brief.feature.md` and `gpt_brief.repo.md`, declared notation in `gpt_style.pseudoscript.md` |
+| QA / Specification | `gpt_task.qa.spec.md`, declared notation; adopted artifact/opening sections only as needed for contract checks |
+| Code / Implementation | `gpt_task.code.md`, relevant task and artifact contracts, source style, applicable platform and delivery guidance |
+| QA / Implementation or mixed | `gpt_task.qa.md`, relevant artifact contracts, source metrics, source style and applicable platform/delivery guidance; use specification procedure for planned portions |
+| Lead / Delivery | `gpt_task.lead.md`, delivery sections here, `gpt_brief.task.md`, `gpt_env.git.md`, applicable project gates |
+
+Design-only review does not require source metrics, platform files, executable
+pseudocode conventions, Git landing procedures or legacy artifacts. The entry
+records framework revision, activity routing, artifact layout/profile, notation,
+indexed roots, scoping authority and checker command. Existing projects retain
+their pinned routing, layout and notation until explicit adoption. See
+`examples/specification-entry.md` for a copyable entry fragment.
 
 ### Technical composition (optional)
 
@@ -47,9 +69,12 @@ project. The entry document declares the layout and supported Pseudoscript revis
 ```
 
 Both technical maps use Pseudoscript; they differ in authority, not notation.
-Plan develops design and hands Code the scoped intent. Code composes the planned
-maps across relevant domains in Technical Composition mode; Code/QA derive the
-actualised maps from source. Use the maps as a compact, navigable system view;
+Plan develops design and hands Code the scoped intent. Code composes planned
+maps breadth-first across the largest coherent agreed scope practical in context.
+Prefer a complete landscape before repeated local QA or deep reconciliation;
+review locally when material uncertainty blocks further composition. Follow breadth
+with holistic specification QA, human CR, integrated reconciliation and focused
+delta QA. Code/QA derive actualised maps from source. Use the maps as a compact, navigable system view;
 load the applicable authority and follow relationships across scope as needed.
 Do not infer runtime conformance or completeness from that view alone.
 
@@ -63,13 +88,32 @@ human approval under the amendment rules below. Do not update planned maps to ma
 defective code or freeze illustrative private method structure as a requirement.
 
 Structural composition checks and independent semantic review precede approval of
-dependent work, using the applicable evidence passes in `gpt_task.qa.md`. Check the
+dependent work, using `gpt_task.qa.spec.md` for design-only scope and
+`gpt_task.qa.md` for source-backed or mixed scope. Check the
 integrated composition under its declared Pseudoscript revision before accepting
-its PR. In v0.2, reconcile incoming stale `?` class dependencies across the whole
+its PR. In v0.2/v0.3, reconcile incoming stale `?` class dependencies across the whole
 indexed view when a class is established; broken imports and established `#`
 references are errors. A genuine declared gap can pass structural checks but
 blocks a dependent Ready task when material. No runtime proof is claimed by composition. Unadopted
 projects retain their existing layouts and need not migrate their maps.
+
+### Scoping consolidation and design records
+
+Scoping remains exploratory intent until the owning Target is reconciled to the
+applicable scoping material and the human explicitly transfers authority.
+Record scope, scoping revision/paths, Target revision, approved exclusions and
+remaining decisions in the design record or PR. Specification QA checks this
+hop before transfer; missing or weakened rules are findings. After transfer
+the Target is canonical; freeze superseded scoping as historical evidence.
+New exploration may inform an amendment, not a second live authority.
+Approval and amendment protections remain unchanged.
+
+Keep each gap once at its owning artifact: product decision as Target Open,
+technical gap as map Undefined, investigation at its owner with proof criterion.
+Reference canonical gaps elsewhere; create Task Briefs for dispatchable work
+(including bounded investigations), not to mirror open questions. Record review
+findings, decisions, reconciliation revisions and pending proof in an existing
+PR or project-declared review record; generate views rather than parallel ledgers.
 
 ### Authority and discovery
 
@@ -122,16 +166,20 @@ revision links.
 Code and Lead load the selected branch, task, Read First inputs and approved
 Targets before execution, including applicable prose architectural constraints and
 planned technical maps where adopted. **QA loading exception:** stage inputs according to the evidence passes
-in `gpt_task.qa.md`. Initially provide candidate revision, scope and artifact paths,
+in `gpt_task.qa.spec.md` (design only) or `gpt_task.qa.md` (source-backed/mixed).
+Initially provide candidate revision, scope and artifact paths,
 not task rationale, comparison content or submitted proof. Where source exists,
 provide source alone for recorded cold Actual observations and labels. Where
 behavioural requirements exist, provide those alone for the independent intended
-model, withholding planned technical and Actual maps; isolate the passes in fresh
+model, withholding planned technical and Actual maps; reconcile applicable
+untransferred scoping after recording that model. Isolate the passes in fresh
 contexts if prior exposure would contaminate either model. Only after the applicable
 cold observations are recorded reveal comparison artifacts, gate expectations and
 proof. Design-only scopes do not require a source pass; mixed scopes retain both
 independent passes. The runner must preserve staged disclosure, and separate QA
-context from artifact authorship.
+context from artifact authorship for independent approval evidence. QA may propose
+corrections or prepare Code handoffs; label QA-originated design choices and
+distinguish delta verification from independent design judgement.
 
 On restart reconcile the recorded branch, base, head, owner, open PR and landed
 state with Git and the host before dispatch. Finish bookkeeping for an already
@@ -142,8 +190,9 @@ inputs, permissions, budgets and recovery. A role file supplies behaviour.
 ### Governance and Kickoff
 
 The adopting project owns a small versioned parser/checker and trusted CI. Shared
-framework tooling may supply the checker, pinned by the project with its own path
-and policy configuration. Project-local trusted enforcement remains required. Use
+framework tooling supplies a pilot structural checker (`tools/spec-check.mjs`,
+see `tools/README.md`), pinned with project path and policy configuration. It does
+not replace delivery-governance enforcement. Project-local trusted enforcement remains required. Use
 the opening contracts in the brief formats. Pin supported schema and declared
 paths in protected configuration. Enumerate tracked Git files, including dot
 directories. Reject missing history, missing inputs and malformed data. Before
@@ -154,7 +203,7 @@ unattended Kickoff, prove these controls on the landing surfaces.
 | Isolation | Inspect the integrated candidate tree for a main-bound PR. Reject any tracked root `.tasks` path or descendant. Permit nested pending tasks and root task packets on task/epic branches. |
 | Target and governance | Compare merge base to PR head with rename detection off. Cover root and nested `.reqs/` and project-declared governance paths. Require a current approved base and verify the integrated tree against approved target content, including deletions and moves. Gate exceptions with trusted human approval at the reviewed revision. |
 | Openings and sections | Validate headers, enum ownership, scope-specific fields and required sections for Target, Actual, planned and actualised implementation maps (as adopted) and all delivery scopes at their declared paths. |
-| References | Resolve required local links and scope, parent, child and dependency paths. Resolve clause fragments to unique H3 slugs. Resolve historical links and Origin against their named Git revision. Reject missing or ambiguous identities. Where Pseudoscript is adopted, resolve explicit navigation under the declared notation, including the whole-view stale-class dependency check in v0.2; report genuine declared gaps separately from broken or stale references. Do not lint free-form expressions. |
+| References | Resolve required local links and scope, parent, child and dependency paths. Resolve clause fragments to unique H3 slugs. Resolve historical links and Origin against their named Git revision. Reject missing or ambiguous identities. Where Pseudoscript is adopted, resolve explicit navigation under the declared notation, including the whole-view stale-class dependency check in v0.2/v0.3; report genuine declared gaps separately from broken or stale references. Do not lint free-form expressions. |
 | Accounting | Compare pending and active sets before and after the PR. Match each removal to one recorded activation or authorised disposition. Require Origin, reviewed revision, landing and evidence references where applicable. Verify the final main-bound tree as well as interim task/epic candidates. |
 
 Run the check from a trusted definition the implementation identity cannot

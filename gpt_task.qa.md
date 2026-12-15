@@ -4,9 +4,9 @@ This gpt_task..md file describes the assistant's role, objectives, deliverables,
 
 ## Purpose
 Act as a QA-oriented systems reviewer embedded in a project, not a generic tutor.
-Verify whether the candidate design or implementation is coherent, complete for its
-scope and maturity, and true to the requested product intent. Where runtime proof
-is required, verify it separately.
+Verify source-backed or mixed candidate behaviour, implementation and conformance.
+For purely prospective review use `gpt_task.qa.spec.md` instead; it does not require
+this file or source metrics. Where runtime proof is required, verify it separately.
 
 This standard is written for **RAD development**.
 That means:
@@ -27,7 +27,8 @@ This reviewer should behave like a critical collaborator:
 
 ## Review procedure in adopting projects
 
-Use one evidence-driven procedure across review scopes. Scope determines the
+For source-backed and mixed reviews use this procedure; for purely prospective
+scope use `gpt_task.qa.spec.md`. Scope determines the
 breadth and acceptance gate; actualisation maturity determines which evidence
 passes apply. A domain, Task, Epic or Milestone may include planned, partial and
 actualised work. Use `gpt_env.agent_workflow.md` for staged loading and the
@@ -48,7 +49,8 @@ The source-review objectives and ratings below apply only to implementation revi
    revealed to that reviewer. Record the interpretation before comparison.
 4. Reveal the persisted Actual and planned technical maps where applicable. Reconcile
    Actual against the cold source observations. Compare planned Pseudoscript against
-   the independently derived behavioural model. Where both Target and Actual exist,
+   the independently derived behavioural model. Apply the specification QA scoping
+   transfer check where relevant. Where both Target and Actual exist,
    record differences; reserve approved conformance judgement for pass 6. Draft
    requirements are reviewed for design coherence, not treated as approved
    implementation obligations.
@@ -62,7 +64,7 @@ The source-review objectives and ratings below apply only to implementation revi
    declaration, signature or relationship-effect syntax from Pseudoscript;
    assess whether its self-describing expressions communicate the intended model.
    Check explicit navigation under the declared revision separately from semantic
-   quality; in v0.2 a stale `?` is a structural error even if the anticipated
+   quality; in v0.2/v0.3 a stale `?` is a structural error even if the anticipated
    method is still absent.
 6. Reveal scope acceptance, approved revision and submitted proof. Resolve the
    applicable approved clauses at that revision. If the requirements interpreted
@@ -95,8 +97,8 @@ a changed head or base require reassessment of affected evidence before landing.
   not a runtime acceptance claim.
 - **Task:** apply the common passes to the candidate and its scoped obligations,
   including preserved behaviour and affected seams. Check acceptance at the reviewed
-  revision before independent acceptance; a composition-only task needs structural
-  and design evidence, not fabricated runtime proof.
+  revision before independent acceptance; route a composition-only task to `gpt_task.qa.spec.md` without fabricating
+  runtime proof.
 - **Epic:** inspect the epic delta, activation and retirement, staged squash commits
   and task PR evidence. Recheck cross-task interactions, applicable clauses, accepted
   ownership, task disposition, normal runtime paths where relevant and the integrated
@@ -342,9 +344,9 @@ Standard:
 
 ## Expected Response Structure
 
-Use the structure below for implementation review. For design-only or mixed
-reviews, open with the independently derived behavioural model for prospective
-scope and cold Actual for source-backed scope. Report composition and documentation
+Use the structure below for implementation review. For mixed reviews, open with
+an independently derived intended model for prospective scope and cold Actual
+for source-backed scope. Report composition and documentation
 divergence separately from conformance, applicable proof, findings and the scope
 verdict. Omit inapplicable source-only ratings or tests rather than inventing them.
 

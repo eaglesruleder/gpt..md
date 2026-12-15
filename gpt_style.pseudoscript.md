@@ -16,7 +16,7 @@ The containing artifact and path establish authority, not the language. Planned 
 can describe candidates and unresolved choices; actualised maps must reflect source.
 See `gpt_brief.repo.md` for the document contract.
 
-## Working notation (experimental v0.2)
+## Working notation (experimental v0.2/v0.3)
 
 Name types, state and operations. Use indentation, braces and region labels where
 they make containment and meaningful behaviour steps readable. None is a mandatory
@@ -70,12 +70,25 @@ unmarked calls, expressions and local reasoning remain free-form and unchecked.
 | Prefix | Meaning |
 | --- | --- |
 | `@path` | Import a document's named definitions for this document. |
-| `#Class` or `#Class.Method(args)` | Established definition: the class and, when named, its method must resolve. |
+| `#Class` or `#Class.Member` / `#Class.Method(args)` | Established definition: the class and, when named, its member must resolve. |
 | `?Class` or `?Class.Method(args)` | Declared composition dependency: the class does not yet exist in the indexed composition. Ignore the method and arguments completely. |
 
+### Revision-specific resolution
+
+v0.2 retains mandatory local/direct-import visibility. v0.3 resolves a unique
+class across the selected indexed view without imports. If multiple classes
+share the name, exactly one local or directly imported candidate disambiguates;
+otherwise the reference is ambiguous. Invalid imports remain errors. Imports are
+optional navigation/disambiguation, never recursive re-exports. Both revisions
+link distinguishable named members (fields, derived views and operations);
+arguments, overloads, inheritance and types remain unchecked. No new expression
+syntax or declaration taxonomy is introduced.
+
+For either revision:
+
 Place document-relative `@path` imports once at the top of the Pseudoscript
-Implementation section/block, one path per line. A document's local definitions
-and all directly imported definitions form its cumulative resolution scope.
+Implementation section/block, one path per line. In v0.2 a document's local and directly imported definitions form its resolution
+scope; v0.3 uses that scope only for disambiguation.
 Imports do not automatically re-export their own imports. Resolve paths relative
 to the containing document, not the repository root; imports must exist and refer
 to technical maps in the selected composition. Use ordinary Markdown links for
@@ -112,7 +125,7 @@ Pseudoscript composition. The method spelling expresses intended usage without
 establishing or checking a signature. As soon as the class is defined anywhere
 in that composition, every incoming `?` for it is stale, even if the new document
 is not yet imported or the proposed method has not been defined. Reconcile the
-caller and target, add the appropriate import, and use `#` when the named
+caller and target, add an import if required by the declared revision, and use `#` when the named
 definition exists. Change the design/reference if the anticipated call was wrong;
 never add a fictitious method merely to pass lint.
 
@@ -130,16 +143,16 @@ map for a source-grounded relationship, not an invented future call.
 Use a two-pass index/check model:
 
 1. Collect map paths, imports, identifiable named class-like definitions, their
-   named operations and explicit references. Use `class` here in the loose sense
+   named members and explicit references. Use `class` here in the loose sense
    of a named class-like definition, including a service, component or candidate,
    not a required keyword or declaration kind. A linkable definition must have a
-   distinguishable name and its linkable methods a distinguishable owner/name;
+   distinguishable name and its linkable members a distinguishable owner/name;
    a bare name, familiar declaration or brace/indentation form is sufficient.
    A linkable operation need not spell out arguments, return type or a body.
    Do not require every line or declaration to be mechanically indexed.
-2. Resolve each `@` against the document paths. Resolve each `#` against the
-   union of the document's own definitions and its direct imports: exactly one
-   class and, if named, a named operation of that class must exist. Match names,
+2. Resolve each `@` against the document paths. Resolve each `#` under the declared revision:
+   local/direct imports in v0.2; whole view in v0.3 with local/direct imports for
+   disambiguation. Exactly one class and, if named, a named member must exist. Match names,
    not overloads, argument counts, parameter types, inheritance semantics or
    execution. Resolve each `?` class name against the **whole indexed view**,
    ignoring its method and arguments. Zero matches is a declared dependency;
@@ -159,6 +172,9 @@ Prefer unambiguous names/imports; defer additional disambiguation syntax until
 a real pilot requires it.
 
 ### Expected checks
+
+The original table exercises v0.2. In v0.3 a unique established name needs no
+import; ambiguous names need exactly one visible candidate or must fail.
 
 Assume Anchor.CanAccept exists in an imported map; GameManager does not yet exist
 unless noted.
@@ -222,8 +238,12 @@ and migrate prose-clause relations to ordinary Markdown links. Use `?` only for
 genuinely absent classes; do not mechanically convert every open operation.
 Recheck the whole composition after migration.
 
-Pilot the notation in real compositions before expanding grammar. The checks
-above define desired pilot behaviour, not a shipped checker or full parser.
+v0.3 is an opt-in navigation pilot, independent of the compact artifact profile.
+Migrate deliberately: select v0.3, check the full view, remove unnecessary imports,
+recheck both planned and actualised views separately. Retain v0.2 for projects
+that rely on explicit scope. Use the shared pilot checker in `tools/spec-check.mjs`
+(see `tools/README.md`); it does not parse arbitrary pseudocode or prove semantics.
+Pilot on larger and mixed actualised architectures before universal adoption.
 Add a language construct only where free-form pseudocode plus explicit navigation
 cannot support a valuable check or communication need. Keep maps cheap to read
 across a whole relevant scope, not just a single file. A shared definition may

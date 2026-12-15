@@ -74,17 +74,20 @@ not whether the linker passes. See `gpt_env.agent_workflow.md`.
 
 For lint, require the title `# Doc — <Name>`, a blank line, then the bold fields
 `Scope`, `Domain`, `Status` in order and H2 `Summary` and `Implementation`.
-Use one structure for planned and actualised maps, including the declared one-file
-layout where adopted. The path determines the variant.
+The path determines the variant. The classic profile retains the structure below.
+For planned maps under the opt-in compact profile, Summary requires Goal; State
+is optional if not evident from definitions. Lifecycle and Rules are not required
+and should not duplicate behavioural clauses or the map. Actualised maps retain
+their existing contract, including declared one-file layouts.
 
 | Field | Planned | Actualised |
 |---|---|---|
 | Scope | Domain, Feature or Subsystem | Domain, Feature or Subsystem |
 | Status | `Draft`, `Accepted` or `Superseded` | `Draft`, `Active` or `Superseded` |
 | Goal | Intended responsibility | Observed responsibility |
-| Lifecycle | Intended flow | Observed flow |
-| Rules | Intended constraints | Observed rules and constraints |
-| State | Prospective state | Observed state |
+| Lifecycle | Classic profile; optional in compact | Observed flow |
+| Rules | Classic profile; link owning Target in compact | Observed rules and constraints |
+| State | Prospective state; optional in compact | Observed state |
 | Implementation | Planned Pseudoscript | Source-grounded Pseudoscript |
 
 Use the common document lifecycle in `gpt_env.agent_workflow.md`, e.g.
@@ -95,6 +98,11 @@ existing Feature/Subsystem scope, status and pseudocode convention until explici
 adoption. Keep trivial domains compact.
 
 ## Structure
+
+Classic template below; compact planned maps omit Lifecycle and Rules by default,
+and State when definitions suffice. Group definitions naturally, including multiple
+under one heading or in one fence. Generate incoming references; do not maintain
+caller lists. Record only information not already clear in the map or owning clause.
 
 ```md
 # Doc — <Feature Name>

@@ -426,6 +426,8 @@ Prefer creating a new queued Task Brief when the follow-up is concrete enough. D
 ## Production
 
 Task Briefs are produced in planning chat after the work has a stable objective and boundary.
+Do not create briefs merely to mirror Open or Undefined design gaps. Keep each
+at its owning artifact until the investigation or correction is dispatchable.
 
 Create one when:
 - a coding session should be able to begin without the planning conversation
