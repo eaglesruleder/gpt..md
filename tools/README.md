@@ -49,9 +49,31 @@ trusted approval, task accounting, historical Origin, CI or runtime correctness.
 Report those checks as pending unless actually established. Project governance
 must still protect checker configuration and evaluate landing surfaces.
 
-The 16 synthetic core fixtures passed during preparation. Historical pilot replay,
-CLI testing on the actual project runner, mixed actualised layouts and trusted CI
-integration are pending. The expected historical baseline is Hoard 12eddad,
-v0.2/classic, 16 planned maps, 79 definitions, 113 established references and zero
-unresolved dependencies; compare against independent pilot results, not just exit
-status, before relying on the checker.
+## Pilot evidence
+
+The shipped checker core passed 16 synthetic positive/negative fixtures. It was
+then executed against the complete historical Hoard Markdown trees reconstructed
+from revision-pinned comparison patches (all added-line counts checked) and
+directly retrieved remaining documents. Both v0.2 and v0.3 with the classic
+profile returned these identical results:
+
+| Hoard candidate | Maps | Definitions | Established refs | Local inline links | Errors |
+|---|---:|---:|---:|---:|---:|
+| 12eddad | 16 | 79 | 113 | 504 | 0 |
+| 51bf409 | 17 | 82 | 124 | 545 | 0 |
+| de7b991 | 17 | 84 | 131 | 551 | 0 |
+
+All three have zero absent-class dependencies and zero warnings; the reference
+and link counts reproduce the independent author/QA pilot reports. Gap discovery
+on de7b991 reports 151 locations (mentions and comments, not 151 unique blockers).
+An additional in-memory v0.3/compact trial removed all 57 imports and the planned
+map Lifecycle/Rules summaries from de7b991; all 131 references and 551 links
+still resolved with zero errors. No Hoard files or Gitlinks were changed.
+
+These are checker-core results, not an independent semantic QA, a production
+linker guarantee, or a test of the Node/Git CLI against a local checkout.
+The actual runner CLI test, additional real-world declaration shapes, larger
+and mixed actualised layouts, and trusted CI integration remain pending.
+Before project adoption run the pinned checker and its fixtures on the project
+runner; compare the counts as well as the exit code. Retain project-specific
+checks for unsupported contracts and layouts.
