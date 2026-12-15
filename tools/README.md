@@ -93,6 +93,15 @@ An additional in-memory v0.3/compact trial removed all 57 imports and the planne
 map Lifecycle/Rules summaries from de7b991; all 131 references and 551 links
 still resolved with zero errors. No Hoard files or Gitlinks were changed.
 
+The semantic-preservation follow-up passed all 23 synthetic fixtures, including
+a silent v0.3 retarget between two structurally clean indexes, unchanged line
+moves, link retargets, reference multiplicity, and Actual-profile preservation.
+The de7b991 in-memory migration was replayed with the new comparator: all 131
+explicit uses and 551 local links retained their resolved destinations and
+multiplicities; the comparison was complete with zero changes. No claim is made
+that the deleted prose contained no unique meaning: that requires independent
+semantic migration review before adoption.
+
 These are checker-core results, not an independent semantic QA, a production
 linker guarantee, or a test of the Node/Git CLI against a local checkout.
 The actual runner CLI test, additional real-world declaration shapes, larger
