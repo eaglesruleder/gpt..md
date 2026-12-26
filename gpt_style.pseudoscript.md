@@ -10,6 +10,11 @@ Express software intent and structure in a compact, navigable, AI-interpretable 
 Pseudoscript is a software definition language, not an executable programming language
 or a substitute for actual code. It builds on the readability principles of
 `gpt_style.pseudocode.md` without imposing executable syntax or implementation detail.
+The map transfers architectural understanding: ownership, invariants, meaningful
+relationships, decisions and known uncertainty that an agent would otherwise have
+to derive. Compress the reasoning needed to orient, not merely the number of
+characters or apparent source lines. Preserve the unique information that enables
+sound reasoning and informed, targeted source inspection.
 
 Use the same notation for planned and actualised technical maps in adopting projects.
 The containing artifact and path establish authority, not the language. Planned maps
@@ -79,8 +84,11 @@ v0.2 retains mandatory local/direct-import visibility. v0.3 resolves a unique
 class across the selected indexed view without imports. If multiple classes
 share the name, exactly one local or directly imported candidate disambiguates;
 otherwise the reference is ambiguous. Invalid imports remain errors. Imports are
-optional navigation/disambiguation, never recursive re-exports. Both revisions
-link distinguishable named members (fields, derived views and operations);
+optional navigation/disambiguation, never recursive re-exports. Import visibility
+and reference resolution are not instructions to eagerly load every referenced map.
+Follow material relationships selectively, widening the read scope when the task
+or review requires it; the structural checker still indexes the whole declared
+view. Both revisions link distinguishable named members (fields, derived views and operations);
 arguments, overloads, inheritance and types remain unchecked. No new expression
 syntax or declaration taxonomy is introduced.
 

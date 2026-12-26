@@ -103,7 +103,10 @@ relationship deltas; a clean structural result does not establish preserved mean
   revision before independent acceptance; route a composition-only task to `gpt_task.qa.spec.md` without fabricating
   runtime proof.
 - **Epic:** inspect the epic delta, activation and retirement, staged squash commits
-  and task PR evidence. Recheck cross-task interactions, applicable clauses, accepted
+  and task PR evidence where applicable. For supervised Draft composition directly
+  on the epic, assess the child scopes and dispositions against the integrated review
+  evidence rather than requiring fictitious individual task PRs or landings.
+  Recheck cross-task interactions, applicable clauses, accepted
   ownership, task disposition, normal runtime paths where relevant and the integrated
   gate. Verify the final candidate including retirement. Report material changes,
   architecture, deviations, risks, evidence and applicable normal manual checks to

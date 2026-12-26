@@ -34,9 +34,11 @@ Translate Plan's design handoff into standing repository artifacts, using
 implementation against a Ready Task; it can precede platform initialisation.
 
 - Establish the intended folder hierarchy and compose planned pairs across the
-  largest coherent agreed scope practical in context. Prefer end-to-end breadth
-  before extensive local remediation. Revisit existing maps as consumers emerge;
-  do not require QA at each domain boundary.
+  largest coherent agreed scope practical in context. Use breadth to expose
+  responsibilities and consumers, and depth to reconcile their lifecycles and
+  behavioural contracts. Revisit existing maps as consumers emerge; do not require
+  separate stages, task branches or QA at each domain boundary for supervised
+  Draft composition (see the workflow's integration option).
 - Express ownership, meaningful state, operations, cross-domain relationships and
   normal/interrupted lifecycles. Preserve agreed intent; identify gaps, experiments
   and conflicting decisions instead of inventing executable details.
@@ -48,9 +50,15 @@ implementation against a Ready Task; it can precede platform initialisation.
   revision (including unchanged callers). Run the shared structural checker (`tools/spec-check.mjs`) for supported layouts
   and project-specific lint/CI where available; record
   the reviewed revision and actual results. If unavailable, mark checks pending.
+- Where useful, model a difficult rule, transition or invariant with a small
+  executable design experiment. State its assumptions, scope and actual results;
+  retain reproducible models with continuing regression or review value. These
+  are optional design evidence, not production code, independent validation of
+  the author's choices or proof of runtime conformance.
 - Return changed artifacts, material gaps and actual checks to Plan and specification
   QA (`gpt_task.qa.spec.md`). Keep unresolved decisions canonical, not in mirrored
-  ledgers. After holistic CR, reconcile integrated outcomes and request delta QA. Do not claim runtime proof, create fictitious Actual
+  ledgers. After CR, reconcile integrated outcomes and seek focused or fresh holistic
+  QA according to the need. Do not claim runtime proof, create fictitious Actual
   maps or bypass approval of requirements. Changes to an approved baseline use the
   existing amendment flow, even if the linker passes.
 

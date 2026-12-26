@@ -13,8 +13,9 @@ This file owns Git/change integration and feature-activation defaults. The compa
 ## Adopted epic integration
 
 Projects explicitly adopting the specification workflow use one epic branch from
-current approved main, with task branches from the owning epic. Milestones have
-no branch. The single-lineage defaults below remain for legacy projects.
+current main (approved baseline for runtime delivery), with task branches from
+the owning epic unless the supervised Draft composition option below applies.
+Milestones have no branch. The single-lineage defaults below remain for legacy projects.
 Use `epic/<slug>` and `task/<epic-slug>--<task-slug>` unless the adopting
 project declares equivalent branch patterns. Within an epic, keep a task's fixes
 and handoffs on its active branch.
@@ -27,12 +28,22 @@ in the delivery record. Use the same protected path for retirement. Start
 serially. Parallel work needs explicit ownership and merge order, including
 Unity scene and prefab seams.
 
+For the human-supervised Draft Technical Composition option in
+`gpt_env.agent_workflow.md`, work directly on the design/epic branch in coherent
+batches instead of creating individual task PRs. Record child dispositions and
+review evidence at the integrated candidate. Scope and approval protections remain
+applicable; this is not an alternative runtime delivery or unattended path.
+
 After retirement and final Epic QA, open the epic PR to main for human CR and
 authorised landing. Default to a regular merge preserving task squash commits.
-The root queue restriction applies to the integrated tree. Earlier reachable
-commits can contain root task files. A project requiring clean reachable history
-must explicitly choose a landing method that provides it and retain evidence via
-PRs and landing records.
+A supervised Draft composition may instead be squash-landed with the human's
+agreement if standing design outcomes and necessary revision-bound evidence remain
+verifiable. Confirm the landed tree matches the reviewed integrated candidate or
+reassess material differences. Do not require intermediate conversational or
+composition-iteration commits in main's ancestry merely for their own sake. The root queue restriction applies to the integrated tree.
+Earlier reachable commits can contain root task files. A project requiring clean
+reachable history must explicitly choose a landing method that provides it and
+retain evidence via PRs and landing records.
 
 Bring approved design amendments forward from main and repeat discovery and
 affected QA. Review the candidate actually landing. Use expected head checks and

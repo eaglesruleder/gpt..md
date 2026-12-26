@@ -84,7 +84,10 @@ Ready requires approved applicable intent, known parent and base for executable
 work, resolved links and dependencies, no blocking material decision, inspectable
 inputs, explicit boundaries and preserved behaviour, runnable proof and a concrete
 handoff. Research can be Ready with a bounded question, method, decision criterion
-and owner. Refine task assumptions from source. Changes to approved intent or
+and owner. A supervised Technical Composition packet may use this brief against
+Draft intent without declaring runtime implementation Ready: name the design
+scope, preserved obligations, expected artifacts and composition acceptance.
+Refine task assumptions from source where it exists. Changes to approved intent or
 acceptance require the amendment path in `gpt_env.agent_workflow.md`.
 
 ### State transitions and completion
@@ -94,14 +97,23 @@ Draft → Ready → In Progress → Review → Complete. Move active work to Blo
 when it cannot proceed. Resume via Ready or In Progress after resolving the
 blocker. Return Review to In Progress for corrections. Return work to Draft when
 its scope or proof needs redefining. Superseded is terminal and names the
-successor or authorised disposition. Reopen affected gates on material changes
-before Complete. For regressions after landing, preserve the historical record
+successor or authorised disposition. A supervised Draft composition task may
+enter In Progress from Draft for its declared composition scope without implying
+implementation Ready. Reopen affected gates on material changes before Complete. For regressions after landing, preserve the historical record
 and track recovery in a new brief.
 
 A Task reaches Complete when accepted evidence covers its candidate and its
 squash has landed on the Epic. A task PR can record Review and its candidate
 evidence before merge. Reconcile Complete and the actual landing SHA on the Epic
-after merge. An Epic reaches Complete after integrated QA, human CR, authorised
+after merge. For directly composed Draft tasks under the supervised option, assess
+their scoped composition acceptance and disposition at the integrated review;
+individual task PRs and squash commits are not required. Record the shared reviewed
+head, use the epic PR and landing for shared evidence, and leave genuinely
+inapplicable task-specific fields as an em dash. A Completed disposition in that
+candidate accounts for completed composition work, not Target approval or runtime
+implementation; do not mark unmet acceptance as Completed. Return or defer
+the remaining work, or record a human-authorised scope change and its residual
+obligations. An Epic reaches Complete after integrated QA, human CR, authorised
 landing and verification of the landed result. Record Review and the evidence
 before landing, then record the actual merge SHA through the authorised workflow.
 A Milestone reaches Complete when required epics have landed and its integrated

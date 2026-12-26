@@ -14,6 +14,8 @@ It is not an additional mandatory file. Pin the framework checkout and declare:
 - Checker: pinned framework `tools/spec-check.mjs`, explicit indexed roots,
   view, profile and notation. See tools/README.md for supported invocations.
 - Review record: existing design PR or project-declared durable record.
+- If using the supervised Draft composition option, record the shared branch
+  integration mode and scope in the existing epic or handoff.
 
 ## Load by activity
 

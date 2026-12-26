@@ -73,12 +73,15 @@ project. The entry document declares the layout and supported Pseudoscript revis
 ```
 
 Both technical maps use Pseudoscript; they differ in authority, not notation.
-Plan develops design and hands Code the scoped intent. Code composes planned
-maps breadth-first across the largest coherent agreed scope practical in context.
-Prefer a complete landscape before repeated local QA or deep reconciliation;
-review locally when material uncertainty blocks further composition. Follow breadth
-with holistic specification QA, human CR, integrated reconciliation and focused
-delta QA. Code/QA derive actualised maps from source. Compact artifacts remove
+Plan develops design and hands Code the scoped intent. Use breadth to establish
+ownership, boundaries and relationships across the largest coherent agreed scope
+practical in context; use depth to resolve behavioural contracts and trace complete
+lifecycles through those boundaries. These are composition strategies, not mandatory
+stages or separate artifact types. Prefer breadth before extensive local reconciliation
+where consumers are not yet known. Revisit challenging components as their surrounding
+architecture matures. Review locally when uncertainty blocks progress; use independent
+holistic or focused QA according to the discovery or verification need, with human CR
+and integrated reconciliation. Code/QA derive actualised maps from source. Compact artifacts remove
 only redundant representation; reconcile and independently review unique meaning
 before migration. Compare resolved destinations as well as structural counts. Use the maps as a compact, navigable system view;
 load the applicable authority and follow relationships across scope as needed.
@@ -119,9 +122,12 @@ Approval and amendment protections remain unchanged.
 Keep each gap once at its owning artifact: product decision as Target Open,
 technical gap as map Undefined, investigation at its owner with proof criterion.
 Reference canonical gaps elsewhere; create Task Briefs for dispatchable work
-(including bounded investigations), not to mirror open questions. Record review
-findings, decisions, reconciliation revisions and pending proof in an existing
-PR or project-declared review record; generate views rather than parallel ledgers.
+(including bounded investigations), not to mirror open questions. Integrate decided
+behaviour, architectural outcomes and material rationale into the standing artifacts.
+Retain the material review findings, dispositions, reconciliation revisions and
+pending proof necessary to substantiate the gate in an existing PR or declared
+review record. Conversational questions and answers are not a separate required
+history; generate views rather than parallel ledgers.
 
 ### Authority and discovery
 
@@ -164,16 +170,24 @@ Keep historical links pinned to their recorded revision.
 
 Lead records selection and the pop/refinement in an activation commit on
 the epic before production dispatch. Record base/head, current owner and active
-work in the task and keep its PR and evidence current. Reserve the affected
-seams before dispatch and start with one writer. Follow `gpt_env.git.md` for
-task landing, Epic QA and human CR. Before epic landing, account for all removed
+work in the task and keep its applicable PR and evidence current. Reserve the affected
+seams before dispatch and start with one writer. For human-supervised Draft Technical
+Composition, a coherent set of tasks may be composed, reconciled and reviewed
+directly on one design/epic branch without individual task PRs. Record the chosen
+scope and integration mode in the existing handoff or epic; iterate in useful
+batches of design questions, revisions and CR rather than fragmenting their execution.
+This does not authorise runtime dispatch, amendment of approved intent or
+unattended integration. Follow `gpt_env.git.md` and `gpt_brief.task.md` for
+the applicable landing, Epic QA and human CR. Before epic landing, account for all removed
 pending and active tasks, return unfinished work to the owning backlog where
 appropriate and record dispositions in the epic. Retain proof through PR and
 revision links.
 
 Code and Lead load the selected branch, task, Read First inputs and approved
-Targets before execution, including applicable prose architectural constraints and
-planned technical maps where adopted. **QA loading exception:** stage inputs according to the evidence passes
+Targets before implementation, including applicable prose architectural constraints and
+planned technical maps where adopted. For Draft Technical Composition, load the
+agreed draft design and applicable preservation constraints instead; no approved
+Target or implementation Ready gate is presumed. **QA loading exception:** stage inputs according to the evidence passes
 in `gpt_task.qa.spec.md` (design only) or `gpt_task.qa.md` (source-backed/mixed).
 Initially provide candidate revision, scope and artifact paths,
 not task rationale, comparison content or submitted proof. Where source exists,
@@ -247,7 +261,10 @@ the execution budget and human gates. For a first physical handling trial,
 start with owned greybox props, run a supervised identity/lifecycle lap, then
 a mixed-load epic. Interrupt after handoff and prove fresh-context restart.
 Track unscheduled interventions, review time, first-pass acceptance, rework,
-ownership drift, spec defects, verified evidence and restart quality.
+ownership drift, spec defects, verified evidence and restart quality. Where evaluating
+the map as an agent orientation tool, use a comparable cold task with and without
+the maps; distinguish recovered meaning and architectural fidelity from measured
+orientation cost, source exploration, implementation quality and runtime proof.
 
 ### Worked example
 

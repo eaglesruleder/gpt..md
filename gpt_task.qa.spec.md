@@ -72,13 +72,27 @@ choice. Verifying its application is not independent validation of that choice.
 Human approval remains required for binding design and amendments.
 
 Prefer holistic review after the largest coherent breadth pass practical in
-context; local review is useful when uncertainty blocks composition. Following
-CR and integrated reconciliation, review the changed head, changed clauses and
-all affected seams. Compare generated resolved-reference destinations against
- the prior reviewed revision, including unchanged callers; surface retargets,
- added/removed relationships and unresolved comparisons for semantic review.
- Reuse unaffected evidence only when its scope/revision
-remains valid; widen to holistic review if changes invalidate it.
+context; local review is useful when uncertainty blocks composition. Distinguish
+discovery (fresh holistic QA, valuable even after earlier reviews when a cold
+read is inexpensive), verification (focused delta QA of rulings and affected seams),
+and acceptance (whether the named gate is satisfied). These are review purposes,
+not mandatory sequential passes. Preserve independent interpretation in fresh
+discovery; use prior unaffected evidence for verification or acceptance only
+while its scope and revision remain valid. Do not repeatedly reopen settled
+choices without new evidence or material consequences.
+
+Following CR and integrated reconciliation, review the changed head, changed
+clauses and all affected seams. Compare generated resolved-reference destinations
+against the prior reviewed revision, including unchanged callers; surface retargets,
+added/removed relationships and unresolved comparisons for semantic review. Widen
+to holistic review when changes invalidate the affected-scope judgement. Verify
+the exact candidate submitted for the gate, including relevant retirement changes
+for delivery scope; do not claim acceptance of a later unreviewed material change.
+
+An optional executable design model can expose contradictions or test an invariant
+under stated assumptions. Assess what it actually exercises, including whether its
+expectations are still current and who authored them. It is not runtime proof or
+independent confirmation of the author's design.
 
 ## Information preservation
 
@@ -101,8 +115,11 @@ structural proof. Use qualitative architecture judgement, not source metrics.
 Keep the analysis thorough but the human-facing report exception-led; include
 an exhaustive obligation ledger only when a gate or the human requires it.
 
-Keep a durable record in the existing PR or declared review surface: candidate,
-findings, dispositions/decisions, reconciliation SHAs, revised verdict and
-pending proof. Open product questions belong to the owning Target; technical
-gaps to the map; dispatchable work to a Task Brief. Do not maintain duplicates.
+Keep sufficient durable review evidence in the existing PR or declared review
+surface: candidate, material findings, their dispositions/decisions, reconciliation
+SHAs, revised verdict and pending proof. Integrate agreed outcomes and material
+rationale into the owning artifacts; a full transcript of questions, responses
+and iterations is not required. Open product questions belong to the owning
+Target; technical gaps to the map; dispatchable work to a Task Brief. Do not
+maintain duplicates.
 Do not approve or amend requirements during independent QA.
